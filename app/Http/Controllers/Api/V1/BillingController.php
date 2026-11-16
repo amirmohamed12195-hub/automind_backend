@@ -9,6 +9,7 @@ use App\Services\Billing\BillingAccountService;
 use App\Services\Billing\BillingCatalogService;
 use App\Services\Billing\CreditLedgerService;
 use App\Services\Billing\EntitlementService;
+use App\Services\Billing\PurchaseRevenue;
 use App\Services\Billing\PurchaseVerificationService;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
@@ -120,6 +121,7 @@ class BillingController
     private function purchasePayload(StorePurchase $purchase): array
     {
         return [
+            'revenue' => app(PurchaseRevenue::class)->store($purchase),
             'id' => (string) $purchase->id,
             'platform' => $purchase->platform,
             'productId' => $purchase->product_id,

@@ -113,7 +113,7 @@ class AppleAppStoreProvider implements AppleStoreProvider
             null, null, isset($payload['appAccountToken']) ? strtolower((string) $payload['appAccountToken']) : null,
             $this->milliseconds($payload['purchaseDate'] ?? null), $this->milliseconds($payload['originalPurchaseDate'] ?? $payload['purchaseDate'] ?? null),
             $expiresAt, $graceEnd, $autoRenew, true, $productType === 'consumable',
-            ['ownershipType' => $payload['inAppOwnershipType'] ?? null, 'transactionReason' => $payload['transactionReason'] ?? null, 'revocationDate' => $revokedAt?->toIso8601String()],
+            ['priceMilliunits' => $payload['price'] ?? null, 'currency' => $payload['currency'] ?? null, 'ownershipType' => $payload['inAppOwnershipType'] ?? null, 'transactionReason' => $payload['transactionReason'] ?? null, 'revocationDate' => $revokedAt?->toIso8601String()],
         );
     }
 

@@ -129,13 +129,13 @@ class GooglePlayDeveloperProvider implements GooglePlayProvider
             'google', $environment, (string) $line['productId'], 'subscription', $state,
             isset($offer['basePlanId']) ? (string) $offer['basePlanId'] : null,
             isset($offer['offerId']) ? (string) $offer['offerId'] : null,
-            null, null, $token, isset($payload['latestOrderId']) ? (string) $payload['latestOrderId'] : null,
+            null, null, $token, isset($line['latestSuccessfulOrderId']) ? (string) $line['latestSuccessfulOrderId'] : (isset($payload['latestOrderId']) ? (string) $payload['latestOrderId'] : null),
             isset($external['obfuscatedExternalAccountId']) ? (string) $external['obfuscatedExternalAccountId'] : null,
             $this->date($payload['startTime'] ?? null), $this->date($payload['startTime'] ?? null), $expiresAt,
             $state === 'gracePeriod' ? $expiresAt : null,
             (bool) data_get($line, 'autoRenewingPlan.autoRenewEnabled', false),
             ($payload['acknowledgementState'] ?? null) === 'ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED', false,
-            ['linkedPurchaseToken' => $payload['linkedPurchaseToken'] ?? null, 'regionCode' => $payload['regionCode'] ?? null, 'testPurchase' => isset($payload['testPurchase'])],
+            ['paidRevenue' => $this->paidRevenue($line['latestSuccessfulOrderId'] ?? $payload['latestOrderId'] ?? null, $token, $expectedProductId, isset($payload['testPurchase'])), 'linkedPurchaseToken' => $payload['linkedPurchaseToken'] ?? null, 'regionCode' => $payload['regionCode'] ?? null, 'testPurchase' => isset($payload['testPurchase'])],
         );
     }
 
@@ -164,8 +164,44 @@ class GooglePlayDeveloperProvider implements GooglePlayProvider
             $this->date($payload['purchaseCompletionTime'] ?? null), null, null, null, false,
             ($payload['acknowledgementState'] ?? null) === 'ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED',
             ($offer['consumptionState'] ?? null) === 'CONSUMPTION_STATE_CONSUMED',
-            ['regionCode' => $payload['regionCode'] ?? null, 'testPurchase' => isset($payload['testPurchaseContext'])],
+            ['paidRevenue' => $this->paidRevenue($payload['orderId'] ?? null, $token, $expectedProductId, isset($payload['testPurchaseContext'])), 'regionCode' => $payload['regionCode'] ?? null, 'testPurchase' => isset($payload['testPurchaseContext'])],
         );
+    }
+
+    /** Verified customer payment, never a catalog/recurring list price. */
+    private function paidRevenue(mixed $orderId, string $token, string $productId, bool $test): ?array
+    {
+        if ($test || ! is_string($orderId) || $orderId === '') {
+            return null;
+        }
+        try {
+            // Attribution failure must never fail purchase fulfillment. No PII is retained.
+            $response = $this->request()->timeout(4)->retry(0, throw: false)
+                ->get('/applications/'.rawurlencode($this->packageName()).'/orders/'.rawurlencode($orderId));
+            $order = $response->json();
+            if (! $response->successful() || ! is_array($order)
+                || ($order['orderId'] ?? null) !== $orderId
+                || ($order['purchaseToken'] ?? null) !== $token
+                || ($order['state'] ?? null) !== 'PROCESSED'
+                || count($order['lineItems'] ?? []) !== 1
+                || data_get($order, 'lineItems.0.productId') !== $productId) {
+                return null;
+            }
+            $money = $order['total'] ?? [];
+            $units = (string) ($money['units'] ?? '0');
+            $nanos = $money['nanos'] ?? 0;
+            if (! preg_match('/^\d+$/', $units) || ! is_int($nanos) || $nanos < 0 || $nanos >= 1000000000) {
+                return null;
+            }
+
+            return [
+                'value' => bcadd($units, bcdiv((string) $nanos, '1000000000', 9), 9),
+                'currency' => $money['currencyCode'] ?? null,
+                'paidAt' => data_get($order, 'orderHistory.processedEvent.eventTime'),
+            ];
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     private function request(): PendingRequest

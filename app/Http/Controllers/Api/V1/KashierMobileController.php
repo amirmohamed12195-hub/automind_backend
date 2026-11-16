@@ -7,6 +7,7 @@ use App\Models\KashierOrder;
 use App\Models\User;
 use App\Services\Billing\EntitlementService;
 use App\Services\Billing\KashierCheckoutService;
+use App\Services\Billing\PurchaseRevenue;
 use App\Services\PlatformSettings;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
@@ -77,6 +78,7 @@ class KashierMobileController
     private function payload(KashierOrder $order, bool $available): array
     {
         return [
+            'revenue' => app(PurchaseRevenue::class)->kashier($order),
             'id' => $order->id, 'planCode' => $order->plan_code, 'mode' => $order->mode,
             'status' => $order->status, 'amount' => number_format($order->amount_minor / 100, 2, '.', ''),
             'currency' => $order->currency, 'expiresAt' => $order->expires_at?->toIso8601String(),
