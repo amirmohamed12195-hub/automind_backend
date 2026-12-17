@@ -29,6 +29,10 @@ class KashierCheckoutService
     /** @return array<int, array<string, mixed>> */
     public function catalog(User $user): array
     {
+        if (strtoupper((string) $user->country_code) !== 'EG') {
+            return [];
+        }
+
         return $this->plans($user)->map(function (BillingPlan $plan): array {
             $copy = $plan->localizations->firstWhere('locale', app()->getLocale())
                 ?? $plan->localizations->firstWhere('locale', 'en');
@@ -36,7 +40,7 @@ class KashierCheckoutService
 
             return [
                 'code' => $plan->code, 'name' => $copy->display_name ?? $plan->code,
-                'features' => $copy->feature_copy_json ?? [],
+                'features' => BillingCatalogService::benefits($plan, $copy->feature_copy_json ?? []),
                 'amount' => $minor === null ? null : $this->amount($minor),
                 'currency' => 'EGP', 'available' => $this->enabled() && $minor !== null,
             ];
@@ -45,6 +49,9 @@ class KashierCheckoutService
 
     public function create(User $user, string $planCode, string $idempotencyKey): KashierOrder
     {
+        if (strtoupper((string) $user->country_code) !== 'EG') {
+            throw new BillingException('KASHIER_NOT_AVAILABLE', 'Kashier requires an Egyptian account.', 403);
+        }
         if (! $this->enabled()) {
             throw new BillingException('KASHIER_DISABLED', 'Kashier checkout is temporarily unavailable.', 503);
         }
@@ -160,7 +167,8 @@ class KashierCheckoutService
                 $locked->status = match ($state) {
                     'FAILED', 'REJECTED' => 'failed',
                     'EXPIRED', 'ABANDONED' => 'expired',
-                    default => $locked->expires_at->isPast() ? 'expired' : 'pending',
+                    'OPENED', 'CREATED' => $locked->expires_at->isPast() ? 'expired' : 'pending',
+                    default => 'pending',
                 };
             }
             $locked->save();

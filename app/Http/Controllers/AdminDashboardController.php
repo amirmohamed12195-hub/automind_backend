@@ -101,6 +101,7 @@ class AdminDashboardController
         return view('admin', [
             ...$metrics->snapshot($days, $accountStatusAvailable, $loginActivityAvailable),
             ...$userFilters,
+            'driveTickets' => Schema::hasTable('drive_support') ? DB::table('drive_support')->orderByRaw('reply is null desc')->orderByDesc('id')->paginate(20, ['*'], 'tickets_page')->fragment('users') : null,
             'users' => $users,
             'notificationUsers' => User::query()->select(['id', 'name', 'email'])->latest()->limit(50)->get(),
             'vehicles' => $vehicles,
@@ -177,6 +178,16 @@ class AdminDashboardController
         return $this->done('users', $suspended ? 'User suspended and active sessions revoked.' : 'User account reactivated.');
     }
 
+    public function replyToTicket(Request $request, string $ticket): RedirectResponse
+    {
+        $data = $request->validate(['reply' => ['required', 'string', 'max:2000']]);
+        abort_unless(DB::table('drive_support')->where('id', $ticket)->exists(), 404);
+        DB::table('drive_support')->where('id', $ticket)->update(['reply' => $data['reply'], 'updated_at' => now()]);
+        $this->audit($request, 'admin.web.support.replied', null, ['ticket' => $ticket]);
+
+        return $this->done('users', 'Reply saved.');
+    }
+
     public function destroyUser(Request $request, string $user, AccountDeletionService $deletion): RedirectResponse
     {
         $record = User::withTrashed()->findOrFail($user);
@@ -185,6 +196,7 @@ class AdminDashboardController
         ], [
             'confirmation.in' => 'Enter the user email exactly to confirm permanent deletion.',
         ]);
+        abort_if(AccountDeletionService::purgePaused(), 423, 'Permanent account deletion is paused for review.');
         $this->audit($request, 'admin.web.user.permanently_deleted', $record);
         $deletion->purge($record);
 

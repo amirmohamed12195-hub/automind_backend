@@ -180,6 +180,17 @@ class PurchaseVerificationService
         if ($entitlement && $entitlement->user_id !== $user->id) {
             throw new BillingException('PURCHASE_ALREADY_CLAIMED', 'This subscription belongs to another AutoMind account.', 409);
         }
+        if ($verified->platform === 'apple' && $entitlement && $entitlement->store_purchase_id !== $purchase->id) {
+            // A slower verification of a previous term must not replace an already applied renewal.
+            if ($entitlement->purchase_date && $verified->purchasedAt && $entitlement->purchase_date->gt($verified->purchasedAt)) {
+                $purchase->update(['state' => 'replaced']);
+
+                return;
+            }
+            StorePurchase::whereKey($entitlement->store_purchase_id)->where('platform', 'apple')
+                ->where('user_id', $user->id)->where('original_transaction_id', $storeIdentity)
+                ->whereIn('state', ['active', 'gracePeriod', 'canceledActiveUntilExpiry'])->update(['state' => 'replaced']);
+        }
         $values = [
             'user_id' => $user->id,
             'billing_plan_id' => $mapping->billing_plan_id,

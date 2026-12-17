@@ -4,6 +4,7 @@ namespace App\Services\Ai;
 
 use App\Exceptions\AiProviderException;
 use App\Models\AiRun;
+use Illuminate\Support\Facades\DB;
 
 class AiBudgetGuard
 {
@@ -17,6 +18,10 @@ class AiBudgetGuard
             ->where('ai_runs.status', 'completed')
             ->where('ai_runs.created_at', '>=', $today)
             ->sum('ai_runs.estimated_provider_cost');
+
+        $drive = DB::table('drive_usage')->where('created_at', '>=', $today);
+        $globalSpend = bcadd($globalSpend, (string) (clone $drive)->sum('cost'), 6);
+        $userSpend = bcadd($userSpend, (string) $drive->where('user_id', $userId)->sum('cost'), 6);
 
         if ($this->reached($globalSpend, (string) config('openai.daily_global_budget_usd'))) {
             throw new AiProviderException('The daily AI service budget has been reached.', 'global_budget', false);

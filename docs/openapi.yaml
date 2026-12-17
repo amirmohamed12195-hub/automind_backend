@@ -15,6 +15,7 @@ servers:
 security:
   - bearerAuth: []
 tags:
+  - {name: Drive, description: Personal drive log and collaboration}
   - {name: System, description: Service health and version metadata.}
   - {name: Auth, description: Mobile identity and token lifecycle.}
   - {name: Account, description: Profile settings and registered devices.}
@@ -31,6 +32,143 @@ tags:
   - {name: Admin Billing, description: Permission-protected billing catalog and support operations.}
   - {name: Admin, description: Role-protected production data operations.}
 paths:
+  /vehicles/{vehicle}/drive/sync:
+    parameters:
+      - {name: vehicle, in: path, required: true, schema: {type: string}}
+    post:
+      operationId: postDriveSync
+      tags: [Drive]
+      summary: Drive sync (POST)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+  /vehicles/{vehicle}/drive/insights:
+    parameters:
+      - {name: vehicle, in: path, required: true, schema: {type: string}}
+    get:
+      operationId: getDriveInsightIndex
+      tags: [Drive]
+      summary: DriveInsight index (GET)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+    delete:
+      operationId: deleteDriveInsightClear
+      tags: [Drive]
+      summary: DriveInsight clear (DELETE)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+    post:
+      operationId: postDriveInsightStore
+      tags: [Drive]
+      summary: DriveInsight store (POST)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+  /vehicles/{vehicle}/drive/receipts/{record}:
+    parameters:
+      - {name: vehicle, in: path, required: true, schema: {type: string}}
+      - {name: record, in: path, required: true, schema: {type: string}}
+    get:
+      operationId: getDriveReceipt
+      tags: [Drive]
+      summary: Drive receipt (GET)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+    post:
+      operationId: postDriveReceipt
+      tags: [Drive]
+      summary: Drive receipt (POST)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+  /drive/groups:
+    get:
+      operationId: getDriveGroupIndex
+      tags: [Drive]
+      summary: DriveGroup index (GET)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+    post:
+      operationId: postDriveGroupCreate
+      tags: [Drive]
+      summary: DriveGroup create (POST)
+      responses:
+        '201': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+  /drive/groups/join:
+    post:
+      operationId: postDriveGroupJoin
+      tags: [Drive]
+      summary: DriveGroup join (POST)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+  /drive/groups/{group}:
+    parameters:
+      - {name: group, in: path, required: true, schema: {type: string}}
+    get:
+      operationId: getDriveGroupShow
+      tags: [Drive]
+      summary: DriveGroup show (GET)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+    post:
+      operationId: postDriveGroupAction
+      tags: [Drive]
+      summary: DriveGroup action (POST)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+  /drive/support:
+    get:
+      operationId: getDriveSupport
+      tags: [Drive]
+      summary: Drive support (GET)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+    post:
+      operationId: postDriveSupport
+      tags: [Drive]
+      summary: Drive support (POST)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+  /drive/referrals:
+    get:
+      operationId: getDriveReferrals
+      tags: [Drive]
+      summary: Drive referrals (GET)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
+    post:
+      operationId: postDriveReferrals
+      tags: [Drive]
+      summary: Drive referrals (POST)
+      responses:
+        '200': {description: Authenticated drive data envelope}
+        '401': {description: Authentication required}
+        '422': {description: Invalid request}
   /health:
     get: {tags: [System], operationId: getHealth, summary: "getHealth", security: [], parameters: [{$ref: '#/components/parameters/HealthType'}], responses: {'200': {$ref: '#/components/responses/Success'}, '422': {$ref: '#/components/responses/Error'}, '503': {$ref: '#/components/responses/Success'}}}
   /version:

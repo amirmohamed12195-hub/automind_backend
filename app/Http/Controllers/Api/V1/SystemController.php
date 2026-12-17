@@ -60,6 +60,15 @@ class SystemController
         }
         $queue = $this->queueReadiness();
         $checks['queue'] = $queue['status'];
+        if (config('billing.enabled') && config('queue.default') === 'database') {
+            try {
+                $last = (int) cache()->get('billing:last-sweep', 0);
+                $checks['billing'] = $last < now()->timestamp - 300 || cache()->get('billing:attention')
+                    ? 'attention' : 'ok';
+            } catch (Throwable) {
+                $checks['billing'] = 'attention';
+            }
+        }
         $ready = ! in_array('failed', $checks, true);
 
         return ApiResponse::success([

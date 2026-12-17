@@ -58,7 +58,7 @@ class AppleAppStoreProvider implements AppleStoreProvider
         $payload = $this->signedData->verify($signedPayload);
         $data = is_array($payload['data'] ?? null) ? $payload['data'] : [];
         $environment = $this->normalizeEnvironment($data['environment'] ?? null);
-        $this->validateApplication($data, $environment);
+        $this->validateApplication($data, $environment, true);
         $transaction = null;
         if (is_string($data['signedTransactionInfo'] ?? null)) {
             $transaction = $this->purchaseFromPayload($this->signedData->verify($data['signedTransactionInfo']), $environment);
@@ -97,28 +97,50 @@ class AppleAppStoreProvider implements AppleStoreProvider
         if ($transactionId === '' || $productId === '') {
             throw new BillingException('PURCHASE_VERIFICATION_FAILED', 'Apple transaction fields are incomplete.');
         }
-        $expiresAt = $this->milliseconds($payload['expiresDate'] ?? null);
-        $revokedAt = $this->milliseconds($payload['revocationDate'] ?? null);
-        $productType = str_contains(strtolower((string) ($payload['type'] ?? '')), 'subscription') ? 'subscription' : 'consumable';
-        $state = $revokedAt ? 'revoked' : ($productType === 'subscription' && $expiresAt?->isPast() ? 'expired' : 'active');
+        $subscription = str_contains(strtolower((string) ($payload['type'] ?? '')), 'subscription');
         $autoRenew = false;
         $graceEnd = null;
-        if ($productType === 'subscription' && $originalId !== '') {
-            [$state, $autoRenew, $graceEnd] = $this->subscriptionStatus($originalId, $environment, $state);
+        if ($subscription) {
+            if ($originalId === '') {
+                throw new BillingException('PURCHASE_VERIFICATION_FAILED', 'Missing subscription identity.');
+            }
+            [$state, $autoRenew, $graceEnd, $latest] = $this->subscriptionStatus($originalId, $environment);
+            $this->validateApplication($latest, $environment);
+            if (($latest['originalTransactionId'] ?? null) !== $originalId
+                || empty($latest['transactionId']) || empty($latest['productId'])
+                || ! str_contains(strtolower((string) ($latest['type'] ?? '')), 'subscription')
+                || (isset($payload['appAccountToken'], $latest['appAccountToken'])
+                    && strcasecmp($payload['appAccountToken'], $latest['appAccountToken']) !== 0)) {
+                throw new BillingException('PURCHASE_VERIFICATION_FAILED', 'Apple subscription identity mismatch.');
+            }
+            $payload = $latest;
+            $transactionId = (string) $latest['transactionId'];
+            $productId = (string) $latest['productId'];
+        } else {
+            $state = 'active';
+        }
+        $productType = $subscription ? 'subscription' : 'consumable';
+        $expiresAt = $this->milliseconds($payload['expiresDate'] ?? null);
+        if ($subscription && ! $expiresAt) {
+            throw new BillingException('PURCHASE_VERIFICATION_FAILED', 'Missing Apple subscription expiry.');
+        }
+        $revokedAt = $this->milliseconds($payload['revocationDate'] ?? null);
+        if ($revokedAt) {
+            $state = 'revoked';
         }
 
         return new VerifiedStorePurchase(
             'apple', $environment, $productId, $productType, $state,
             null, $payload['offerIdentifier'] ?? null, $transactionId, $originalId ?: $transactionId,
             null, null, isset($payload['appAccountToken']) ? strtolower((string) $payload['appAccountToken']) : null,
-            $this->milliseconds($payload['purchaseDate'] ?? null), $this->milliseconds($payload['originalPurchaseDate'] ?? $payload['purchaseDate'] ?? null),
+            $this->milliseconds($payload['purchaseDate'] ?? null), $this->milliseconds($payload['purchaseDate'] ?? null),
             $expiresAt, $graceEnd, $autoRenew, true, $productType === 'consumable',
             ['priceMilliunits' => $payload['price'] ?? null, 'currency' => $payload['currency'] ?? null, 'ownershipType' => $payload['inAppOwnershipType'] ?? null, 'transactionReason' => $payload['transactionReason'] ?? null, 'revocationDate' => $revokedAt?->toIso8601String()],
         );
     }
 
-    /** @return array{0: string, 1: bool, 2: ?CarbonImmutable} */
-    private function subscriptionStatus(string $originalId, string $environment, string $fallback): array
+    /** @return array{0: string, 1: bool, 2: ?CarbonImmutable, 3: array} */
+    private function subscriptionStatus(string $originalId, string $environment): array
     {
         $response = $this->request($environment)->get('/inApps/v1/subscriptions/'.rawurlencode($originalId));
         if (! $response->successful()) {
@@ -129,31 +151,32 @@ class AppleAppStoreProvider implements AppleStoreProvider
                 $response->serverError() || $response->status() === 429,
             );
         }
-        $transactions = collect($response->json('data.0.lastTransactions', []));
-        $transaction = $transactions->firstWhere('originalTransactionId', $originalId) ?? $transactions->first();
-        if (! is_array($transaction)) {
-            return [$fallback, false, null];
+        $transaction = collect($response->json('data', []))->flatMap(fn ($group) => $group['lastTransactions'] ?? [])
+            ->first(fn ($item) => ($item['originalTransactionId'] ?? null) === $originalId);
+        if (! is_string($transaction['signedTransactionInfo'] ?? null)) {
+            throw new BillingException('STORE_UNAVAILABLE', 'Latest Apple transaction unavailable.', 503, true);
         }
+        $latest = $this->signedData->verify($transaction['signedTransactionInfo']);
         $status = match ((int) ($transaction['status'] ?? 0)) {
-            1 => 'active', 2 => 'expired', 3 => 'billingRetry', 4 => 'gracePeriod', 5 => 'revoked', default => 'unknown',
+            1 => 'active', 2 => 'expired', 3 => 'billingRetry', 4 => 'gracePeriod', 5 => 'revoked', default => throw new BillingException('STORE_UNAVAILABLE', 'Unknown Apple subscription status.', 503, true),
         };
         $renewal = is_string($transaction['signedRenewalInfo'] ?? null)
             ? $this->signedData->verify($transaction['signedRenewalInfo'])
             : [];
 
-        return [$status, (int) ($renewal['autoRenewStatus'] ?? 0) === 1, $this->milliseconds($renewal['gracePeriodExpiresDate'] ?? null)];
+        return [$status, (int) ($renewal['autoRenewStatus'] ?? 0) === 1, $this->milliseconds($renewal['gracePeriodExpiresDate'] ?? null), $latest];
     }
 
     /** @param array<string, mixed> $payload */
-    private function validateApplication(array $payload, string $environment): void
+    private function validateApplication(array $payload, string $environment, bool $notification = false): void
     {
         if (($payload['bundleId'] ?? null) !== config('billing.apple.bundle_id')) {
             throw new BillingException('PURCHASE_VERIFICATION_FAILED', 'Apple transaction bundle identifier does not match AutoMind.');
         }
-        if (isset($payload['environment']) && $this->normalizeEnvironment($payload['environment']) !== $environment) {
+        if (strtolower((string) ($payload['environment'] ?? '')) !== $environment) {
             throw new BillingException('PURCHASE_VERIFICATION_FAILED', 'Apple transaction environment does not match the verification environment.');
         }
-        if ($environment === 'production' && config('billing.apple.app_id') && (string) ($payload['appAppleId'] ?? '') !== (string) config('billing.apple.app_id')) {
+        if (($notification || array_key_exists('appAppleId', $payload)) && $environment === 'production' && config('billing.apple.app_id') && (string) ($payload['appAppleId'] ?? '') !== (string) config('billing.apple.app_id')) {
             throw new BillingException('PURCHASE_VERIFICATION_FAILED', 'Apple application identifier does not match AutoMind.');
         }
     }

@@ -248,6 +248,23 @@ Configure this cron entry with the actual absolute project path:
 * * * * * cd /absolute/path/to/automind_backend && php artisan schedule:run >> /dev/null 2>&1
 ```
 
+### AutoMind retention review on shared hosting
+
+The live Hostinger queue wrapper is `storage/app/private/run-queue-cron.sh`. Keep
+the `automind:retention-review` invocation when updating the wrapper. It dispatches
+a read-only review to `maintenance-reminders` once per daily window starting at
+02:00 UTC. A missed minute is caught up on the next tick. The job records only
+aggregate counts in `storage/logs/retention-review.json`. Check the window and
+completion time there, plus `retention.review.completed` in the application log.
+The dispatch lock expires in 15 minutes if the worker never finishes.
+
+The review is always non-destructive, even if executed later. While
+`storage/app/private/account-purge.hold` is present, the scheduled purge also
+stops before deleting expired data and reports counts. Preserve this marker and
+the admin and service guards during releases and restores. Do not resume deletion
+without a separate review. The queue wrapper does not start the entire Laravel
+scheduler or drain unrelated billing work.
+
 ## Runtime layout
 
 - HTTPS load balancer or maintained Nginx in front of PHP-FPM.

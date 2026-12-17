@@ -169,7 +169,7 @@ class VehicleImageDownloader
 
     private function isAllowedLicense(string $license): bool
     {
-        return (bool) preg_match('/^(?:CC0|CC BY(?:-SA)?|Public domain|PD(?:-|$))/i', trim($license));
+        return (bool) preg_match('/^(?:CC0(?: 1\.0)?|CC BY(?:-SA)? [1-4]\.[015]|Public domain|PD(?:-old|-self)?)$/i', trim($license));
     }
 
     private function shapeFromName(string $name): ?string

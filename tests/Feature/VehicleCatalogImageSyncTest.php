@@ -6,6 +6,7 @@ use App\Models\VehicleMake;
 use App\Models\VehicleModel;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class VehicleCatalogImageSyncTest extends ApiTestCase
 {
@@ -125,7 +126,13 @@ class VehicleCatalogImageSyncTest extends ApiTestCase
             ->assertJsonPath('data.0.imageAttribution.author', 'Photographer');
     }
 
-    public function test_it_rejects_an_unlicensed_search_result_and_keeps_logo_fallback(): void
+    public static function blockedLicenses(): array
+    {
+        return [['All Rights Reserved'], ['CC BY-NC 4.0'], ['CC BY-ND 3.0'], ['CC BY-SA-NC 4.0']];
+    }
+
+    #[DataProvider('blockedLicenses')]
+    public function test_it_rejects_an_unlicensed_search_result_and_keeps_logo_fallback(string $license): void
     {
         config(['automind.vehicle_catalog_images.download_delay_ms' => 0]);
         $make = VehicleMake::query()->create([
@@ -150,7 +157,7 @@ class VehicleCatalogImageSyncTest extends ApiTestCase
                     'imageinfo' => [[
                         'mime' => 'image/jpeg',
                         'thumburl' => 'https://thumb.wikimedia.org/toyota-corolla.jpg',
-                        'extmetadata' => ['LicenseShortName' => ['value' => 'All Rights Reserved']],
+                        'extmetadata' => ['LicenseShortName' => ['value' => $license]],
                     ]],
                 ]]],
             ]),

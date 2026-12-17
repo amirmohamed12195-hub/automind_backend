@@ -36,6 +36,7 @@
             <a class="admin-nav-item" href="#mechanics" data-admin-view="mechanics"><i><x-icon name="tool" /></i><span>Mechanics</span></a>
             <a class="admin-nav-item" href="#appointments" data-admin-view="appointments"><i>▦</i><span>Appointments</span><b>{{ $overview['pendingAppointments'] }}</b></a>
             <a class="admin-nav-item" href="#billing" data-admin-view="billing"><i>¤</i><span>Billing</span><b>{{ $billingOverview['eventsNeedingAttention'] }}</b></a>
+            <a class="admin-nav-item" href="#monitor" data-admin-view="monitor"><i><x-icon name="activity" /></i><span>Billing monitor</span><b id="bm-count">…</b></a>
             <span class="nav-label">Operations</span>
             <a class="admin-nav-item" href="#ai" data-admin-view="ai"><i><x-icon name="sparkles" /></i><span>AI operations</span></a>
             <a class="admin-nav-item" href="#notifications" data-admin-view="notifications"><i>♢</i><span>Notifications</span></a>
@@ -112,6 +113,23 @@
             </section>
 
             <section class="admin-view" data-view="users">
+                @if(isset($driveTickets) && $driveTickets->isNotEmpty())
+                <article class="admin-panel">
+                    <h2>Mobile support</h2>
+                    @foreach($driveTickets as $ticket)
+                        <details>
+                            <summary>{{ $ticket->reply ? 'Answered' : 'New' }} · {{ $ticket->created_at }} · {{ $ticket->topic }}</summary>
+                            <p dir="auto">{{ $ticket->body }}</p>
+                            <form method="POST" action="{{ route('admin.support.reply', $ticket->id) }}">
+                                @csrf @method('PATCH')
+                                <textarea name="reply" dir="auto" maxlength="2000" required aria-label="Reply">{{ $ticket->reply }}</textarea>
+                                <button type="submit">Send reply</button>
+                            </form>
+                        </details>
+                    @endforeach
+                    {{ $driveTickets->links() }}
+                </article>
+                @endif
                 <x-admin-heading title="Users" eyebrow="CUSTOMER ACCESS" description="Manage profiles, permissions, account access, and deleted accounts." />
                 <div class="resource-stats">
                     <article><span class="metric-icon blue">♙</span><div><small>Current users</small><strong>{{ number_format($overview['users']) }}</strong></div></article>
@@ -200,6 +218,12 @@
                 @foreach ($appointments as $appointment)<dialog class="admin-dialog" id="appointment-{{ $appointment->id }}"><div class="dialog-head"><div><span>Booking management</span><h2>{{ $appointment->user?->name }} → {{ $appointment->mechanic?->name_en }}</h2><p>{{ $appointment->requested_start_at?->format('F j, Y · H:i') }}</p></div><button type="button" data-close-dialog>×</button></div><form class="dialog-form" method="POST" action="{{ route('admin.appointments.update', $appointment) }}">@csrf @method('PATCH')<div class="form-grid"><label class="full"><span>Status</span><select name="status">@foreach(['requested','confirmed','inProgress','completed','cancelled'] as $state)<option value="{{ $state }}" @selected($appointment->status === $state)>{{ ucfirst($state) }}</option>@endforeach</select></label><label class="full"><span>Mechanic note</span><textarea name="mechanic_note" rows="4">{{ $appointment->mechanic_note }}</textarea></label><label class="full"><span>Cancellation reason</span><textarea name="cancellation_reason" rows="3">{{ $appointment->cancellation_reason }}</textarea></label></div><div class="dialog-actions"><button type="button" class="admin-button secondary" data-close-dialog>Cancel</button><button class="admin-button primary" type="submit">Save appointment</button></div></form></dialog>@endforeach
             </section>
 
+            <section class="admin-view" data-view="monitor">
+                <x-admin-heading title="Billing monitor" eyebrow="PAYMENTS & ACCESS" description="Updates every minute while visible. Pauses after 15 minutes of inactivity. Times in Cairo." />
+                <div style="display:flex;margin-bottom:12px"><button id="bm-refresh" type="button">Refresh ↻</button></div>
+                <div id="bm-feed" data-url="{{ route('admin.billing.monitor', [], false) }}">Checking payments and access…</div>
+            </section>
+
             <section class="admin-view" data-view="billing">
                 <x-admin-heading title="Billing" eyebrow="STORE & ENTITLEMENTS" description="Manage plan availability, store products, transactions, and billing events." />
                 <div class="resource-stats"><article><span class="metric-icon blue">¤</span><div><small>Active subscriptions</small><strong>{{ number_format($billingOverview['activeSubscriptions']) }}</strong></div></article><article><span class="metric-icon amber">◌</span><div><small>Grace / retry</small><strong>{{ number_format($billingOverview['graceOrRetry']) }}</strong></div></article><article><span class="metric-icon cyan">▤</span><div><small>Credits outstanding</small><strong>{{ number_format($billingOverview['creditsOutstanding']) }}</strong></div></article><article><span class="metric-icon red">!</span><div><small>Events needing attention</small><strong>{{ number_format($billingOverview['eventsNeedingAttention']) }}</strong></div></article></div>
@@ -274,5 +298,6 @@
         </main>
     </div>
     <div class="admin-overlay" data-admin-overlay></div>
+@include('partials.billing-watch')
 </body>
 </html>

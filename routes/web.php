@@ -49,7 +49,9 @@ Route::post('/admin/login', [AdminSessionController::class, 'store'])
     ->middleware('throttle:admin-login')
     ->name('admin.login.store');
 Route::middleware('web-admin')->group(function (): void {
+    Route::get('/admin/billing/monitor', \App\Http\Controllers\BillingMonitorController::class)->name('admin.billing.monitor');
     Route::get('/admin', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::patch('/admin/support/{ticket}', [AdminDashboardController::class, 'replyToTicket'])->name('admin.support.reply');
     Route::patch('/admin/users/{user}', [AdminDashboardController::class, 'updateUser'])->name('admin.users.update');
     Route::post('/admin/users/{user}/suspension', [AdminDashboardController::class, 'suspendUser'])->name('admin.users.suspension');
     Route::delete('/admin/users/{user}', [AdminDashboardController::class, 'destroyUser'])->name('admin.users.destroy');

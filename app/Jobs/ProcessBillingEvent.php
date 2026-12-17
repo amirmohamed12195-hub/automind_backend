@@ -6,6 +6,7 @@ use App\Contracts\AppleStoreProvider;
 use App\Contracts\GooglePlayProvider;
 use App\Exceptions\BillingException;
 use App\Models\BillingEvent;
+use App\Models\StorePurchase;
 use App\Services\Billing\BillingAccountService;
 use App\Services\Billing\PurchaseVerificationService;
 use Illuminate\Bus\Queueable;
@@ -57,6 +58,12 @@ class ProcessBillingEvent implements ShouldQueue
                 $verified = $notification->purchase;
             } else {
                 $payload = $event->encrypted_payload_reference;
+                if (isset($payload['testNotification']) && ! isset($payload['subscriptionNotification'])
+                    && ! isset($payload['oneTimeProductNotification']) && ! isset($payload['voidedPurchaseNotification'])) {
+                    $event->update(['processing_status' => 'ignored', 'processed_at' => now()]);
+
+                    return;
+                }
                 $voided = $payload['voidedPurchaseNotification'] ?? null;
                 if (is_array($voided)) {
                     $purchase = $purchases->recordGoogleVoidedPurchase(
@@ -86,7 +93,7 @@ class ProcessBillingEvent implements ShouldQueue
 
                         return;
                     }
-                    $event->update(['processing_status' => 'processed', 'processed_at' => now()]);
+                    $event->update(['processing_status' => 'processed', 'processed_at' => now(), 'error_message' => null]);
                     Log::info('billing_voided_purchase_reconciled', [
                         'platform' => 'google',
                         'event_id' => $event->id,
@@ -104,6 +111,16 @@ class ProcessBillingEvent implements ShouldQueue
                 }
                 $notice = is_array($subscription) ? $subscription : $oneTime;
                 $productId = (string) ($notice['subscriptionId'] ?? $notice['productId'] ?? $notice['sku'] ?? '');
+                // Some subscription notices only identify the purchase by token.
+                // Resolve the product hint locally, then verify status and ownership at Google.
+                if ($productId === '' && is_array($subscription) && is_string($notice['purchaseToken'] ?? null)
+                    && $notice['purchaseToken'] !== '') {
+                    $productId = (string) StorePurchase::where('platform', 'google')
+                        ->where('environment', $event->environment)
+                        ->where('purchase_token_hash', hash('sha256', $notice['purchaseToken']))
+                        ->whereHas('storeProduct', fn ($product) => $product->where('product_type', 'subscription'))
+                        ->value('product_id');
+                }
                 $verified = $google->verifyPurchase([
                     'purchaseToken' => $notice['purchaseToken'] ?? null,
                     'productId' => $productId,
@@ -118,7 +135,7 @@ class ProcessBillingEvent implements ShouldQueue
                 return;
             }
             $purchases->record($account->user, $verified, 'webhook');
-            $event->update(['processing_status' => 'processed', 'processed_at' => now()]);
+            $event->update(['processing_status' => 'processed', 'processed_at' => now(), 'error_message' => null]);
             Log::info('billing_webhook_verified', ['platform' => $event->platform, 'event_id' => $event->id, 'event_type' => $event->event_type]);
         } catch (BillingException $e) {
             $event->update(['processing_status' => $e->retryable ? 'retrying' : 'needs_review', 'error_message' => mb_substr($e->getMessage(), 0, 1000)]);

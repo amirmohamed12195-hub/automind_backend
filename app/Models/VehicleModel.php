@@ -55,6 +55,15 @@ class VehicleModel extends UlidModel
             $generations = $generations->filter(fn (VehicleModelGeneration $generation): bool => $generation->includesYear($year));
         }
 
+        if ($year !== null) {
+            $reviewed = $generations->first(fn (VehicleModelGeneration $g) => $g->data_source === VehicleModelGeneration::REVIEWED_PNG && $g->image_path);
+            if ($reviewed) {
+                return $reviewed;
+            }
+        } else {
+            $generations = $generations->reject(fn (VehicleModelGeneration $g) => $g->data_source === VehicleModelGeneration::REVIEWED_PNG);
+        }
+
         return $generations->sort(function (VehicleModelGeneration $left, VehicleModelGeneration $right): int {
             $imageComparison = ((int) ! $left->image_path) <=> ((int) ! $right->image_path);
             if ($imageComparison !== 0) {

@@ -34,8 +34,18 @@ class AccountDeletionService
         app(AppleAuthorizationService::class)->revokePending($grantIds);
     }
 
+    public static function purgePaused(): bool
+    {
+        $path = storage_path('app/private/account-purge.hold');
+        clearstatcache(true, $path);
+
+        return is_file($path);
+    }
+
     public function purge(User $user): void
     {
+        abort_if(self::purgePaused(), 423, 'Permanent account deletion is paused for review.');
+
         $storedFiles = DiagnosticMedia::query()
             ->whereHas('session', fn ($query) => $query->where('user_id', $user->id))
             ->get(['storage_disk', 'storage_path'])
@@ -55,6 +65,10 @@ class AccountDeletionService
             $user->tokens()->delete();
             DB::table('sessions')->where('user_id', $user->id)->delete();
             DB::table('password_reset_tokens')->where('email', $user->email)->delete();
+            // Remove the restricting references before the user cascade reaches vehicles.
+            foreach (['appointments', 'service_requests', 'diagnostic_reports', 'diagnostic_sessions'] as $table) {
+                DB::table($table)->where('user_id', $user->id)->delete();
+            }
             $user->forceDelete();
         });
 

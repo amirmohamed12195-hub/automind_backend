@@ -41,6 +41,7 @@ class SyncVehicleCatalogImages extends Command
         }
 
         $query = VehicleModelGeneration::query()
+            ->where('data_source', '!=', VehicleModelGeneration::REVIEWED_PNG)
             ->with('model.make')
             ->when(! $this->option('force'), function ($query): void {
                 $statuses = ['pending', 'failed'];

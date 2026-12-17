@@ -196,15 +196,7 @@ class BillingApiTest extends ApiTestCase
 
     public function test_subscription_report_allowance_is_reserved_then_finalized_once(): void
     {
-        $user = $this->actingAsUser();
-        $account = app(BillingAccountService::class)->forUser($user);
-        $verified = new VerifiedStorePurchase(
-            'google', 'sandbox', 'automind_plus_v1', 'subscription', 'active', 'monthlyv1', null,
-            null, null, 'subscription-token', 'GPA.1', $account->google_obfuscated_account_id,
-            CarbonImmutable::now()->subDay(), CarbonImmutable::now()->subDay(), CarbonImmutable::now()->addMonth(),
-            null, true, true, false,
-        );
-        app(PurchaseVerificationService::class)->record($user, $verified, 'test', true);
+        [$user, $verified] = $this->activeMonthlySubscription();
         $session = $this->diagnosticSession($user);
         $reports = app(ReportEntitlementService::class);
 
@@ -433,5 +425,97 @@ class BillingApiTest extends ApiTestCase
         $encode = fn (array $value): string => rtrim(strtr(base64_encode((string) json_encode($value)), '+/', '-_'), '=');
 
         return $encode(['alg' => 'ES256']).'.'.$encode($payload).'.signature';
+    }
+
+    public function test_resume_skips_free_and_current_users_and_collapses_stale_requests(): void
+    {
+        Queue::fake();
+        $this->actingAsUser();
+        $this->postJson('/api/v1/billing/reconcile')->assertOk();
+        [$user, $verified] = $this->activeMonthlySubscription();
+        $this->postJson('/api/v1/billing/reconcile')->assertOk();
+        Queue::assertNotPushed(ReconcileUserBilling::class);
+        $this->travel(6)->minutes();
+        $this->postJson('/api/v1/billing/reconcile')->assertStatus(202);
+        $this->postJson('/api/v1/billing/reconcile')->assertStatus(202);
+        Queue::assertPushed(ReconcileUserBilling::class, 1);
+        Queue::assertPushedOn('billing', ReconcileUserBilling::class);
+    }
+
+    public function test_periodic_sweep_refreshes_without_resume_and_skips_fresh_purchases(): void
+    {
+        [$user, $verified] = $this->activeMonthlySubscription();
+        $this->travel(13)->hours();
+        $google = Mockery::mock(GooglePlayProvider::class);
+        $google->shouldReceive('reconcile')->once()->andReturn($verified);
+        $google->shouldReceive('acknowledgeSubscription')->zeroOrMoreTimes();
+        $this->app->instance(GooglePlayProvider::class, $google);
+        $this->artisan('automind:billing-sweep')->assertSuccessful();
+        $this->assertFalse(ReconcileUserBilling::due(5)->exists());
+        app()->call([new ReconcileUserBilling($user->id), 'handle']);
+    }
+
+    public function test_separate_allowance_window_inside_extended_subscription(): void
+    {
+        [$user, $verified] = $this->activeMonthlySubscription();
+        $subscription = app(EntitlementService::class)->activeSubscription($user);
+        $reports = app(ReportEntitlementService::class);
+        $first = $reports->reserve($this->diagnosticSession($user));
+        $extra = $subscription->usagePeriods()->create(['period_start' => now()->addDay(), 'period_end' => $subscription->period_end, 'report_limit' => 4]);
+        $this->travel(2)->days();
+        $next = $reports->reserve($this->diagnosticSession($user));
+        $this->assertNotSame($first->entitlement_period_usage_id, $next->entitlement_period_usage_id);
+        $this->assertSame($extra->id, $next->entitlement_period_usage_id);
+        $this->travel(45)->days();
+        $this->assertNull(app(EntitlementService::class)->activeSubscription($user));
+    }
+
+    public function test_google_test_notification_is_ignored(): void
+    {
+        $event = BillingEvent::create(['platform' => 'google', 'external_event_id' => 'test', 'event_type' => 'UNKNOWN',
+            'environment' => 'sandbox', 'processing_status' => 'received', 'received_at' => now(),
+            'encrypted_payload_reference' => ['testNotification' => ['version' => '1.0']]]);
+        app()->call([new ProcessBillingEvent($event->id), 'handle']);
+        $this->assertSame('ignored', $event->fresh()->processing_status);
+    }
+
+    private function activeMonthlySubscription(): array
+    {
+        $user = $this->actingAsUser();
+        $account = app(BillingAccountService::class)->forUser($user);
+        $verified = new VerifiedStorePurchase(
+            'google', 'sandbox', 'automind_plus_v1', 'subscription', 'active', 'monthlyv1', null,
+            null, null, 'subscription-token', 'GPA.1', $account->google_obfuscated_account_id,
+            CarbonImmutable::now()->subDay(), CarbonImmutable::now()->subDay(), CarbonImmutable::now()->addMonth(),
+            null, true, true, false,
+        );
+        app(PurchaseVerificationService::class)->record($user, $verified, 'test', true);
+        return [$user, $verified];
+    }
+
+    public function test_duplicate_renewal_event_uses_current_store_expiry_exactly_once(): void
+    {
+        [$user, $verified] = $this->activeMonthlySubscription();
+        $this->travel(33)->days();
+        $this->assertNull(app(EntitlementService::class)->activeSubscription($user));
+        $renewal = new VerifiedStorePurchase(
+            'google', 'sandbox', 'automind_plus_v1', 'subscription', 'active', 'monthlyv1', null,
+            null, null, 'subscription-token', 'GPA.1..0', $verified->accountIdentifier,
+            $verified->purchasedAt, CarbonImmutable::now()->subDays(2), CarbonImmutable::now()->addDays(28),
+            null, true, true, false,
+        );
+        $google = Mockery::mock(GooglePlayProvider::class);
+        $google->shouldReceive('verifyPurchase')->once()->with(Mockery::on(fn ($proof) => $proof['productId'] === $verified->productId))->andReturn($renewal);
+        $google->shouldReceive('acknowledgeSubscription')->once();
+        $this->app->instance(GooglePlayProvider::class, $google);
+        $event = BillingEvent::create(['platform' => 'google', 'external_event_id' => 'renew', 'event_type' => 'SUBSCRIPTION_NOTIFICATION',
+            'environment' => 'sandbox', 'processing_status' => 'received', 'received_at' => now(),
+            'encrypted_payload_reference' => ['subscriptionNotification' => ['purchaseToken' => 'subscription-token', 'notificationType' => 2]]]);
+        foreach ([1, 2] as $delivery) {
+            app()->call([new ProcessBillingEvent($event->id), 'handle']);
+        }
+        $this->assertSame('processed', $event->fresh()->processing_status);
+        $this->assertDatabaseCount('user_entitlements', 1);
+        $this->assertSame($renewal->expiresAt->timestamp, app(EntitlementService::class)->activeSubscription($user)->period_end->timestamp);
     }
 }

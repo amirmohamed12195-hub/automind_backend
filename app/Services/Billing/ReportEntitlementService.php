@@ -38,7 +38,22 @@ class ReportEntitlementService
             if ($subscription && ($limit = (int) ($subscription->plan->reports_per_period ?? 0)) > 0) {
                 $start = $subscription->period_start ?? $subscription->purchase_date ?? now()->startOfMonth();
                 $end = $subscription->period_end ?? now()->addMonth();
-                $usage = EntitlementPeriodUsage::query()->firstOrCreate(
+                if ($subscription->plan->code === 'PLUS_YEARLY') {
+                    // Always calculate from the original anchor, including Jan 31 and leap years.
+                    $anchor = $start->copy();
+                    $today = now();
+                    $months = max(0, ($today->year - $anchor->year) * 12 + $today->month - $anchor->month);
+                    if ($months && $anchor->copy()->addMonthsNoOverflow($months)->gt($today)) {
+                        $months--;
+                    }
+                    $start = $anchor->copy()->addMonthsNoOverflow($months);
+                    $end = $end->min($anchor->copy()->addMonthsNoOverflow($months + 1));
+                }
+                // Explicit allowance windows within an extended term never grant access on their own.
+                $usage = $subscription->usagePeriods()->where('period_start', '>=', $start)
+                    ->where('period_start', '<=', now())->where('period_end', '>', now())
+                    ->where('period_end', '<=', $end)->latest('period_start')->first();
+                $usage ??= EntitlementPeriodUsage::query()->firstOrCreate(
                     ['user_entitlement_id' => $subscription->id, 'period_start' => $start, 'period_end' => $end],
                     ['report_limit' => $limit, 'reports_used' => 0, 'reports_reserved' => 0],
                 );

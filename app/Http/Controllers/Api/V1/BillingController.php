@@ -112,6 +112,10 @@ class BillingController
 
     public function reconcile(Request $request)
     {
+        if (! ReconcileUserBilling::due(5)->where('user_id', $request->user()->id)->exists()) {
+            return ApiResponse::success(['status' => 'current']);
+        }
+
         ReconcileUserBilling::dispatch($request->user()->id)->afterCommit();
 
         return ApiResponse::success(['status' => 'queued'], 202);

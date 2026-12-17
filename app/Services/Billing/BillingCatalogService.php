@@ -19,9 +19,14 @@ class BillingCatalogService
         $plans = BillingPlan::query()
             ->where('active', true)
             ->where('published', true)
-            ->whereHas('regions', fn ($query) => $query->where('country_code', $country)->where('visible', true)
-                ->where(fn ($window) => $window->whereNull('available_from')->orWhere('available_from', '<=', now()))
-                ->where(fn ($window) => $window->whereNull('available_until')->orWhere('available_until', '>', now())))
+            // Default built-in plans to the native storefront unless an explicit regional rule overrides it.
+            ->where(function ($plans) use ($country) {
+                $plans->whereHas('regions', fn ($query) => $query->where('country_code', $country)->where('visible', true)
+                    ->where(fn ($window) => $window->whereNull('available_from')->orWhere('available_from', '<=', now()))
+                    ->where(fn ($window) => $window->whereNull('available_until')->orWhere('available_until', '>', now())))
+                    ->orWhere(fn ($defaults) => $defaults->whereIn('code', ['FREE', 'SINGLE_FULL_REPORT', 'PLUS_MONTHLY', 'PLUS_YEARLY'])
+                        ->whereDoesntHave('regions', fn ($region) => $region->where('country_code', $country)));
+            })
             ->with([
                 'localizations' => fn ($query) => $query->whereIn('locale', [$locale, 'en']),
                 'features',
@@ -62,7 +67,7 @@ class BillingCatalogService
                     'name' => $copy->display_name ?? $plan->code,
                     'shortDescription' => $copy?->short_description,
                     'fullDescription' => $copy?->full_description,
-                    'featureCopy' => $copy->feature_copy_json ?? [],
+                    'featureCopy' => self::benefits($plan, $copy->feature_copy_json ?? []),
                     'recommended' => (bool) $plan->recommended,
                     'badge' => $copy?->badge_text,
                     'maxVehicles' => $plan->max_vehicles,
@@ -84,5 +89,18 @@ class BillingCatalogService
             'termsUrl' => config('billing.terms_url'),
             'privacyUrl' => config('billing.privacy_url'),
         ];
+    }
+
+    public static function benefits(BillingPlan $plan, array $copy): array
+    {
+        if ($plan->code !== 'PLUS_YEARLY') {
+            return $copy;
+        }
+
+        return array_map(fn ($item) => match ($item) {
+            'Four full reports per billing period' => 'Four full reports each month',
+            'أربعة تقارير كاملة في كل فترة اشتراك', 'أربعة تقارير كاملة لكل فترة فوترة' => 'أربعة تقارير كاملة كل شهر',
+            default => $item,
+        }, $copy);
     }
 }

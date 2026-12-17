@@ -264,4 +264,17 @@ class KashierCheckoutTest extends TestCase
 
         return hash_hmac('sha256', http_build_query($data, '', '&', PHP_QUERY_RFC3986), config('kashier.api_key'));
     }
+
+    public function test_sweep_checks_expired_sessions_with_provider_and_is_idempotent(): void
+    {
+        $order = $this->order();
+        $this->fakeSession($order, 'EXPIRED');
+        $this->travel(2)->hours();
+        $this->artisan('automind:billing-sweep')->assertSuccessful();
+        $this->assertSame('expired', $order->fresh()->status);
+        $this->travel(6)->minutes();
+        $this->artisan('automind:billing-sweep')->assertSuccessful();
+        Http::assertSentCount(1);
+        $this->assertDatabaseCount('store_purchases', 0);
+    }
 }

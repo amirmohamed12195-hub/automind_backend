@@ -102,6 +102,31 @@ class AdminDashboardTest extends TestCase
         ]);
     }
 
+    public function test_purge_only_removes_the_confirmed_accounts_vehicle_dependencies(): void
+    {
+        $users = User::factory()->count(2)->create();
+        foreach ($users as $user) {
+            $vehicle = Vehicle::factory()->for($user)->create();
+            DiagnosticSession::factory()->create(['user_id' => $user->id, 'vehicle_id' => $vehicle->id]);
+            DB::table('drive_insights')->insert([
+                'vehicle_id' => $vehicle->id, 'kind' => 'chat', 'payload' => encrypt('synthetic'),
+            ]);
+        }
+        [$target, $other] = $users;
+        $otherVehicle = $other->vehicles()->sole();
+        $targetVehicle = $target->vehicles()->sole();
+        $this->asWebAdmin()->delete(route('admin.users.destroy', $target->id), [
+            'confirmation' => $target->email,
+        ])->assertRedirect(route('admin.dashboard').'#users');
+
+        $this->assertDatabaseMissing('drive_insights', ['vehicle_id' => $targetVehicle->id]);
+        $this->assertDatabaseMissing('diagnostic_sessions', ['user_id' => $target->id]);
+        $this->assertDatabaseHas('users', ['id' => $other->id]);
+        $this->assertDatabaseHas('vehicles', ['id' => $otherVehicle->id]);
+        $this->assertDatabaseHas('diagnostic_sessions', ['user_id' => $other->id]);
+        $this->assertDatabaseHas('drive_insights', ['vehicle_id' => $otherVehicle->id]);
+    }
+
     public function test_permanent_user_deletion_requires_the_exact_email(): void
     {
         $user = User::factory()->create(['email' => 'keep-me@example.com']);

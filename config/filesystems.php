@@ -47,6 +47,15 @@ return [
             'report' => false,
         ],
 
+        // Only validated, content-addressed vehicle cutouts belong here.
+        'vehicle_cutouts' => [
+            'driver' => 'local',
+            'root' => public_path('images'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images',
+            'visibility' => 'public',
+            'throw' => true,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

@@ -8,6 +8,8 @@ use Throwable;
 
 class VehicleModelGeneration extends UlidModel
 {
+    public const REVIEWED_PNG = 'reviewed-png';
+
     protected function casts(): array
     {
         return [

@@ -1,0 +1,54 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\VehicleMake;
+use App\Models\VehicleModel;
+use Illuminate\Support\Facades\Storage;
+
+class VehiclePngTest extends ApiTestCase
+{
+    public function test_reviewed_png_only_appears_in_the_approved_year_range(): void
+    {
+        Storage::fake('public');
+        $input = Storage::fake('input');
+        config(['automind.vehicle_catalog_images.disk' => 'public']);
+        $make = VehicleMake::create(['code' => 'demo', 'name_en' => 'Demo', 'name_ar' => 'تجربة', 'active' => true]);
+        $model = VehicleModel::create(['code' => 'sample', 'name_en' => 'Sample', 'name_ar' => 'نموذج', 'active' => true, 'make_id' => $make->id]);
+        $model->generations()->update(['image_disk' => 'public', 'image_path' => 'previous.jpg', 'image_status' => 'downloaded']);
+        $entry = ['make' => 'demo', 'model' => 'sample', 'start' => 2019, 'end' => 2021, 'file' => 'car.png', 'source' => 'https://example.org/vehicle', 'license' => 'test', 'license_url' => 'https://example.org/license', 'credit' => 'Studio', 'approved' => true];
+        $input->put('manifest.json', json_encode([$entry]));
+        $args = ['manifest' => $input->path('manifest.json')];
+        $command = 'automind:import-vehicle-png';
+        $im = imagecreatetruecolor(400, 240);
+        imagesavealpha($im, true);
+        imagepng($im, $input->path('car.png'));
+        $this->artisan($command, $args + ['--apply' => true])->assertFailed();
+        imagealphablending($im, false);
+        imagefilledrectangle($im, 0, 0, 399, 70, imagecolorallocatealpha($im, 0, 0, 0, 127));
+        imagepng($im, $input->path('car.png'));
+        $this->artisan($command, $args)->assertSuccessful();
+        $this->assertCount(0, Storage::disk('public')->allFiles());
+        $this->assertSame(1, $model->generations()->count());
+        foreach ([1, 2] as $attempt) {
+            $this->artisan($command, $args + ['--apply' => true])->assertSuccessful();
+        }
+        $this->assertSame(2, $model->generations()->count());
+        $path = 'vehicle-models/reviewed/'.hash_file('sha256', $input->path('car.png')).'.png';
+        Storage::disk('public')->assertExists($path);
+        $base = '/api/v1/vehicle-catalog/makes/demo/models';
+        foreach ([2019, 2020, 2021] as $year) {
+            $this->getJson($base.'?year='.$year)->assertOk()->assertJsonPath('data.0.imageUrl', Storage::disk('public')->url($path))->assertJsonPath('data.0.imageAttribution.text', 'Studio')->assertJsonPath('data.0.imageAttribution.licenseUrl', 'https://example.org/license');
+        }
+        foreach (['', '?year=2018', '?year=2022'] as $query) {
+            $this->getJson($base.$query)->assertOk()->assertJsonPath('data.0.imageUrl', Storage::disk('public')->url('previous.jpg'));
+        }
+        Storage::fake('vehicle_cutouts', ['url' => 'https://example.org/images']);
+        $this->artisan($command, $args + ['--apply' => true, '--public-images' => true])->assertSuccessful();
+        Storage::disk('vehicle_cutouts')->assertExists($path);
+        $this->getJson($base.'?year=2020')->assertOk()->assertJsonPath('data.0.imageUrl', 'https://example.org/images/'.$path);
+        $entry['start'] = 2021;
+        $input->put('manifest.json', json_encode([$entry]));
+        $this->artisan($command, $args + ['--apply' => true])->assertFailed();
+    }
+}
