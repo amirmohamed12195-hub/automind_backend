@@ -22,3 +22,13 @@ php artisan automind:import-vehicle-png /private/batch/manifest.json --apply
 Apply writes public content-addressed objects to VEHICLE_IMAGE_DISK. Each row commits separately. Retry the same manifest after interruption. Overlapping approved ranges and changed images in the same range are refused. Existing catalog images remain as fallback. Check /api/v1/vehicle-catalog/makes/{make}/models?year={year} and the saved vehicle on both sides of the year boundaries. The client prefers the owner's personal photo when available.
 
 On shared hosts that block /storage, pass --public-images during both preflight and import. This stores only verified cutouts in public/images/vehicle-models/reviewed. The manifest and original source files stay outside the web root.
+
+## Audit
+
+```sh
+php artisan automind:audit-vehicle-images --output=/private/report.csv
+```
+
+Read-only. Writes one CSV row per stored image and one row per active model with no image. Flags: `background`, `halo` (more than 10% of the visible car is semi-transparent; tune with `--halo`), `no_alpha`, `nearly_empty`, `small`, `file_missing`, `unreadable`, `unreviewed_source`, `duplicate_across_models` (same picture on two different models) and `no_image`.
+
+When no year is requested, the models endpoint shows the newest reviewed cutout if the catalog generation has no photo. The returned `generationCode` stays the catalog generation.

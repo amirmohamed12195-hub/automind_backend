@@ -90,6 +90,19 @@ class VehicleModel extends UlidModel
             ];
         }
 
+        // With no year chosen yet, show the newest reviewed cutout rather than the brand logo.
+        // The catalog generation stays the selected one; the cutout is only the picture.
+        $cutout = $year === null ? $this->latestReviewedCutout() : null;
+        $cutoutUrl = $cutout?->imageUrl();
+        if ($cutoutUrl) {
+            return [
+                'url' => $cutoutUrl,
+                'type' => 'model_photo',
+                'generation' => $generation,
+                'attribution' => $cutout->attribution(),
+            ];
+        }
+
         $make ??= $this->relationLoaded('make') ? $this->make : $this->make()->first();
 
         return [
@@ -98,6 +111,20 @@ class VehicleModel extends UlidModel
             'generation' => $generation,
             'attribution' => null,
         ];
+    }
+
+    private function latestReviewedCutout(): ?VehicleModelGeneration
+    {
+        if (! $this->relationLoaded('generations') && ! self::generationCatalogAvailable()) {
+            return null;
+        }
+
+        $generations = $this->relationLoaded('generations') ? $this->generations : $this->generations()->get();
+
+        return $generations
+            ->filter(fn (VehicleModelGeneration $g): bool => $g->data_source === VehicleModelGeneration::REVIEWED_PNG && $g->image_path)
+            ->sortByDesc(fn (VehicleModelGeneration $g): int => $g->end_year ?? 9999)
+            ->first();
     }
 
     public static function generationCatalogAvailable(): bool

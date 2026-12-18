@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\VehicleMake;
 use App\Models\VehicleModel;
+use App\Models\VehicleModelGeneration;
 use Illuminate\Support\Facades\Storage;
 
 class VehiclePngTest extends ApiTestCase
@@ -50,5 +51,29 @@ class VehiclePngTest extends ApiTestCase
         $entry['start'] = 2021;
         $input->put('manifest.json', json_encode([$entry]));
         $this->artisan($command, $args + ['--apply' => true])->assertFailed();
+    }
+
+    public function test_models_without_year_show_newest_reviewed_png_when_catalog_has_no_photo(): void
+    {
+        Storage::fake('public');
+        $make = VehicleMake::create(['code' => 'demo', 'name_en' => 'Demo', 'name_ar' => 'تجربة', 'active' => true]);
+        $model = VehicleModel::create(['code' => 'sample', 'name_en' => 'Sample', 'name_ar' => 'نموذج', 'active' => true, 'make_id' => $make->id, 'start_year' => 2010]);
+        $default = $model->generations()->firstOrFail();
+        foreach ([[2012, 2015, 'old.png', 'Old studio'], [2019, 2021, 'new.png', 'New studio']] as [$start, $end, $path, $credit]) {
+            $model->generations()->create([
+                'code' => "reviewed-$start", 'name' => 'Sample', 'start_year' => $start, 'end_year' => $end,
+                'data_source' => VehicleModelGeneration::REVIEWED_PNG, 'image_status' => 'downloaded',
+                'image_disk' => 'public', 'image_path' => $path, 'image_attribution' => $credit,
+            ]);
+        }
+        $base = '/api/v1/vehicle-catalog/makes/demo/models';
+
+        $this->getJson($base)->assertOk()
+            ->assertJsonPath('data.0.imageType', 'model_photo')
+            ->assertJsonPath('data.0.imageUrl', Storage::disk('public')->url('new.png'))
+            ->assertJsonPath('data.0.imageAttribution.text', 'New studio')
+            ->assertJsonPath('data.0.generationCode', $default->code);
+        $this->getJson($base.'?year=2013')->assertOk()->assertJsonPath('data.0.imageUrl', Storage::disk('public')->url('old.png'));
+        $this->getJson($base.'?year=2017')->assertOk()->assertJsonPath('data.0.imageType', null);
     }
 }
