@@ -9,6 +9,7 @@ use App\Models\Vehicle;
 use App\Models\VehicleMake;
 use App\Models\VehicleModel;
 use App\Services\Billing\EntitlementService;
+use App\Services\Vehicles\VehicleHealthScore;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -89,7 +90,9 @@ class VehicleController
             }
         })->count();
 
-        return ApiResponse::success(['vehicleId' => (string) $vehicle->id, 'healthScore' => (int) $vehicle->health_score, 'overdueMaintenanceCount' => $due, 'lastUpdatedAt' => $vehicle->updated_at?->utc()->toIso8601ZuluString()]);
+        $score = app(VehicleHealthScore::class)->refresh($vehicle);
+
+        return ApiResponse::success(['vehicleId' => (string) $vehicle->id, 'healthScore' => $score, 'overdueMaintenanceCount' => $due, 'lastUpdatedAt' => $vehicle->updated_at?->utc()->toIso8601ZuluString()]);
     }
 
     private function attributes(Request $request): array

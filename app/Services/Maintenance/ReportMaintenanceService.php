@@ -11,6 +11,9 @@ use Illuminate\Support\Collection;
 
 class ReportMaintenanceService
 {
+    /** Automatic reminders are limited to the report's first steps so Care is not flooded. */
+    private const AUTOMATIC_LIMIT = 3;
+
     /** @return Collection<int, MaintenanceReminder> */
     public function syncRecommendations(DiagnosticReport $report): Collection
     {
@@ -26,7 +29,14 @@ class ReportMaintenanceService
                 ->get();
         }
 
-        return $this->syncActions($report, $actions);
+        // An urgent report needs the workshop now, not in a week.
+        $days = match ($report->driving_recommendation) {
+            'towRequired', 'stopImmediately', 'stopSoon' => 0,
+            'driveWithCaution' => 7,
+            default => 30,
+        };
+
+        return $this->syncActions($report, $actions->sortBy('sort_order')->take(self::AUTOMATIC_LIMIT)->values(), now()->addDays($days)->toDateString());
     }
 
     /**

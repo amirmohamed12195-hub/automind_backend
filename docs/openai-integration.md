@@ -16,7 +16,7 @@ Sol, the most capable tier, writes the final diagnosis with medium reasoning: it
 
 ## Request behavior
 
-- Diagnostic schema version: `diagnostic-report-v1`; prompt version: `diagnostic-v4`. Each fault includes `anatomyPartIds`, limited to the app's illustrated catalog in `resources/ai/anatomy_part_ids.json`; the manifest includes the latest twelve maintenance records. Every object rejects additional properties.
+- Diagnostic schema version: `diagnostic-report-v1`; prompt version: `diagnostic-v5`. Each fault includes `anatomyPartIds`, limited to the app's illustrated catalog in `resources/ai/anatomy_part_ids.json`; the manifest includes the latest twelve maintenance records. Every object rejects additional properties.
 - Responses requests set `store: false` by default, low text verbosity, low reasoning for final diagnosis and price research, no reasoning for the narrow vision extraction, a hashed `safety_identifier`, stage-specific output bounds, and no raw email, phone, VIN, or database ID.
 - Images use resized, re-encoded private bytes as data URLs and default to `high` detail for vehicle damage and component inspection; deployments may explicitly lower it only after an image-quality and cost evaluation. Engine audio is normalized and submitted as audio, never fake-transcribed.
 - `gpt-audio-1.5` does not support Structured Outputs, so its short JSON-only response is strictly validated in the application before it can become diagnostic evidence.

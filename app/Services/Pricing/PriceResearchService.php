@@ -80,7 +80,13 @@ class PriceResearchService
             return $report->estimate()->create($this->unavailableEstimate($market, 'Current sourced prices were unavailable.', 'لم نتمكن من الحصول على أسعار حديثة من مصادر موثوقة.'));
         }
 
-        return DB::transaction(fn () => $this->persist($report, $search, $result, $market));
+        try {
+            return DB::transaction(fn () => $this->persist($report, $search, $result, $market));
+        } catch (Throwable $e) {
+            // Without this the search stays "running" and the app waits forever.
+            $search->update(['status' => 'failed', 'searched_at' => now(), 'expires_at' => now()->addDay()]);
+            throw $e;
+        }
     }
 
     private function persist(DiagnosticReport $report, PriceSearch $search, AiProviderResult $result, array $market): ServiceEstimate
@@ -134,7 +140,8 @@ class PriceResearchService
                 'normalized_amount' => $conversion['amount'] ?? null, 'normalized_currency' => isset($conversion['amount']) ? $market['currency'] : null,
                 'normalized_shipping_amount' => $conversion['shipping'] ?? null,
                 'currency_rate' => $conversion['rate'] ?? null, 'currency_rate_provider' => $conversion['provider'] ?? null,
-                'currency_rate_effective_at' => $conversion['effectiveAt'] ?? null,
+                // MySQL datetime columns reject ISO-8601 strings with a zone offset.
+                'currency_rate_effective_at' => isset($conversion['effectiveAt']) ? CarbonImmutable::parse($conversion['effectiveAt'])->utc() : null,
                 'availability' => $quote['availability'] ?? null, 'shipping_amount' => $shipping,
                 'tax_included' => $quote['taxIncluded'] ?? null, 'observed_at' => $observedAt ?: now(),
             ]);

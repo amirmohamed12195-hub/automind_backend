@@ -5,6 +5,7 @@ namespace App\Services\Diagnostics;
 use App\Models\DiagnosticReport;
 use App\Models\DiagnosticSession;
 use App\Services\Maintenance\ReportMaintenanceService;
+use App\Services\Vehicles\VehicleHealthScore;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -12,9 +13,19 @@ class DiagnosticReportPersister
 {
     private const CANONICAL_CODE_MAX_LENGTH = 120;
 
-    public function __construct(private readonly ReportMaintenanceService $maintenance) {}
+    public function __construct(private readonly ReportMaintenanceService $maintenance, private readonly VehicleHealthScore $health) {}
 
     public function persist(DiagnosticSession $session, array $data): DiagnosticReport
+    {
+        $report = $this->store($session, $data);
+        if ($session->vehicle !== null) {
+            $this->health->refresh($session->vehicle);
+        }
+
+        return $report;
+    }
+
+    private function store(DiagnosticSession $session, array $data): DiagnosticReport
     {
         return DB::transaction(function () use ($session, $data) {
             $report = DiagnosticReport::query()->create([

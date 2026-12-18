@@ -6,6 +6,7 @@ use App\Http\Requests\MaintenanceRecordRequest;
 use App\Models\MaintenanceServiceDefinition;
 use App\Models\Vehicle;
 use App\Models\VehicleMaintenanceRecord;
+use App\Services\Vehicles\VehicleHealthScore;
 use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Gate;
 
@@ -44,6 +45,7 @@ class MaintenanceController
     {
         Gate::authorize('update', $vehicle);
         $record = $vehicle->maintenanceRecords()->create($this->attributes($request));
+        app(VehicleHealthScore::class)->refresh($vehicle);
 
         return ApiResponse::success($this->resource($record), 201);
     }
@@ -61,6 +63,7 @@ class MaintenanceController
         Gate::authorize('update', $vehicle);
         $this->nested($vehicle, $record);
         $record->update($this->attributes($request));
+        app(VehicleHealthScore::class)->refresh($vehicle);
 
         return ApiResponse::success($this->resource($record->fresh()));
     }
@@ -70,6 +73,7 @@ class MaintenanceController
         Gate::authorize('update', $vehicle);
         $this->nested($vehicle, $record);
         $record->delete();
+        app(VehicleHealthScore::class)->refresh($vehicle);
 
         return response()->noContent();
     }
