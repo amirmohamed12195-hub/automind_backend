@@ -85,13 +85,16 @@ class ProcessDiagnosticMedia implements ShouldQueue
         } @unlink($output);
         $output .= '.wav';
         try {
-            $process = new Process([$toolchain->ffmpeg(), '-nostdin', '-y', '-i', $input, '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', $output]);
+            // Engine sound keeps more of its high-frequency content (ticks, squeals);
+            // 16 kHz is enough for a spoken description.
+            $sampleRate = $media->media_kind === 'engine_sound' ? 24000 : 16000;
+            $process = new Process([$toolchain->ffmpeg(), '-nostdin', '-y', '-i', $input, '-vn', '-ac', '1', '-ar', (string) $sampleRate, '-c:a', 'pcm_s16le', $output]);
             $process->setTimeout(60);
             $process->mustRun();
             $newPath = preg_replace('/\.[^.]+$/', '.normalized.wav', $media->storage_path);
             Storage::disk($media->storage_disk)->put($newPath, file_get_contents($output), ['visibility' => 'private']);
             Storage::disk($media->storage_disk)->delete($media->storage_path);
-            $media->update(['storage_path' => $newPath, 'mime_type' => 'audio/wav', 'extension' => 'wav', 'byte_size' => filesize($output), 'sample_rate' => 16000, 'channels' => 1]);
+            $media->update(['storage_path' => $newPath, 'mime_type' => 'audio/wav', 'extension' => 'wav', 'byte_size' => filesize($output), 'sample_rate' => $sampleRate, 'channels' => 1]);
         } finally {
             @unlink($output);
         }

@@ -2,6 +2,7 @@
 
 namespace App\Services\Diagnostics;
 
+use App\Support\AnatomyParts;
 use App\Support\ContentLocale;
 use Illuminate\Support\Facades\Validator;
 
@@ -9,6 +10,13 @@ class DiagnosticReportValidator
 {
     public function validate(array $data): array
     {
+        // The provider enforces the catalog enum. Drop unknown or repeated IDs
+        // from other sources instead of rejecting an otherwise valid report.
+        foreach ($data['suspectedFaults'] ?? [] as $index => $fault) {
+            if (is_array($fault) && array_key_exists('anatomyPartIds', $fault)) {
+                $data['suspectedFaults'][$index]['anatomyPartIds'] = AnatomyParts::filter($fault['anatomyPartIds']);
+            }
+        }
         Validator::make($data, [
             'title.en' => ['required', 'string', 'max:240'], 'title.ar' => ['required', 'string', 'max:240'],
             'summary.en' => ['required', 'string'], 'summary.ar' => ['required', 'string'],
@@ -27,7 +35,7 @@ class DiagnosticReportValidator
             'suspectedFaults.*.description.en' => ['required', 'string'], 'suspectedFaults.*.description.ar' => ['required', 'string'],
             'suspectedFaults.*.confidence' => ['required', 'numeric', 'between:0,1'], 'suspectedFaults.*.severity' => ['required', 'in:low,medium,high,critical,unknown'],
             'suspectedFaults.*.evidence' => ['present', 'array', 'max:12'], 'suspectedFaults.*.possibleCauses' => ['present', 'array', 'max:8'],
-            'suspectedFaults.*.recommendedActions' => ['present', 'array', 'max:8'], 'suspectedFaults.*.recommendedParts' => ['present', 'array', 'max:8'],
+            'suspectedFaults.*.recommendedActions' => ['present', 'array', 'max:8'], 'suspectedFaults.*.recommendedParts' => ['present', 'array', 'max:8'], 'suspectedFaults.*.anatomyPartIds' => ['present', 'array'],
             'suspectedFaults.*.evidence.*.sourceType' => ['required', 'in:text,photo,engineSound,spokenDescription,obd'],
             'suspectedFaults.*.evidence.*.referenceId' => ['present', 'nullable', 'string'],
             'suspectedFaults.*.evidence.*.observation.en' => ['required', 'string'], 'suspectedFaults.*.evidence.*.observation.ar' => ['required', 'string'],
@@ -67,7 +75,7 @@ class DiagnosticReportValidator
             }
             foreach ($data['suspectedFaults'] ?? [] as $faultIndex => $fault) {
                 $path = "suspectedFaults.$faultIndex";
-                $this->assertExactKeys($validator, $fault, ['canonicalCode', 'obdCode', 'title', 'description', 'confidence', 'severity', 'evidence', 'possibleCauses', 'recommendedActions', 'recommendedParts'], $path);
+                $this->assertExactKeys($validator, $fault, ['canonicalCode', 'obdCode', 'title', 'description', 'confidence', 'severity', 'evidence', 'possibleCauses', 'recommendedActions', 'recommendedParts', 'anatomyPartIds'], $path);
                 $this->assertExactKeys($validator, $fault['title'] ?? [], ['en', 'ar'], "$path.title");
                 $this->assertExactKeys($validator, $fault['description'] ?? [], ['en', 'ar'], "$path.description");
                 foreach ($fault['evidence'] ?? [] as $index => $evidence) {

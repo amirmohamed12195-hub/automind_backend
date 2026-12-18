@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\DiagnosticReport;
+use App\Support\AnatomyParts;
 use App\Support\ContentLocale;
 use App\Support\VehicleDisplayName;
 use Illuminate\Http\Request;
@@ -34,6 +35,7 @@ class DiagnosticReportResource extends JsonResource
 
                     return ['canonicalName' => $p->canonical_part_name, 'name' => $t?->display_name, 'reason' => $t?->reason, 'partNumber' => $p->part_number, 'required' => (bool) $p->required, 'compatibilityConfidence' => (float) $p->compatibility_confidence];
                 })->all(),
+                'anatomyPartIds' => AnatomyParts::filter($fault->anatomy_part_ids),
                 'evidence' => $fault->evidence->map(fn ($e) => ['sourceType' => $e->source_type, 'referenceId' => $e->source_record_id, 'observation' => $locale === 'ar' ? $e->observation_ar : $e->observation_en, 'reliability' => (float) $e->reliability])->all(),
             ];
         })->all();

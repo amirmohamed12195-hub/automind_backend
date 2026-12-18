@@ -786,7 +786,7 @@ components:
         compatibilityConfidence: {type: number, minimum: 0, maximum: 1}
     SuspectedFault:
       type: object
-      required: [code, obdCode, title, description, confidence, severity, possibleCauses, recommendedActions, recommendedParts, evidence]
+      required: [code, obdCode, title, description, confidence, severity, possibleCauses, recommendedActions, recommendedParts, anatomyPartIds, evidence]
       properties:
         code: {type: string}
         obdCode: {type: [string, 'null']}
@@ -797,6 +797,11 @@ components:
         possibleCauses: {type: array, items: {type: string}}
         recommendedActions: {type: array, items: {type: string}}
         recommendedParts: {type: array, items: {$ref: '#/components/schemas/RecommendedPart'}}
+        anatomyPartIds:
+          type: array
+          maxItems: 4
+          description: Component IDs from the app's illustrated parts catalog that this fault most likely involves, most likely first. For locating the area only; not a confirmed failure. Empty for older reports.
+          items: {type: string}
         evidence: {type: array, items: {$ref: '#/components/schemas/ReportEvidence'}}
     SafeCheck:
       type: object

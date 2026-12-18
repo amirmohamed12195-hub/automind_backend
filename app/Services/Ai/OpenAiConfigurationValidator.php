@@ -44,6 +44,9 @@ class OpenAiConfigurationValidator
         if (! in_array(config('openai.text_verbosity'), ['low', 'medium', 'high'], true)) {
             $errors[] = 'OPENAI_TEXT_VERBOSITY must be low, medium, or high.';
         }
+        if (! in_array(config('openai.diagnosis_text_verbosity'), ['low', 'medium', 'high'], true)) {
+            $errors[] = 'OPENAI_DIAGNOSIS_TEXT_VERBOSITY must be low, medium, or high.';
+        }
         foreach (['diagnosis', 'vision', 'price_search'] as $task) {
             $effort = config("openai.{$task}_reasoning_effort");
             if (! in_array($effort, ['none', 'low', 'medium', 'high', 'xhigh', 'max'], true)) {

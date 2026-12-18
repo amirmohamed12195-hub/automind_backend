@@ -24,6 +24,7 @@ use App\Services\Diagnostics\DiagnosticReportReconciler;
 use App\Services\Diagnostics\DiagnosticReportValidator;
 use App\Services\Diagnostics\DiagnosticSafetyPolicy;
 use App\Services\Diagnostics\DiagnosticStateMachine;
+use App\Services\Media\EngineAudioAnalyzer;
 use App\Services\Notifications\UserNotificationService;
 use App\Support\ContentLocale;
 use Illuminate\Bus\Queueable;
@@ -34,6 +35,8 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
@@ -71,6 +74,7 @@ class AnalyzeDiagnosticSession implements ShouldQueue
         AiRunRecorder $runs,
         UserNotificationService $notifications,
         ReportEntitlementService $reportEntitlements,
+        EngineAudioAnalyzer $audioAnalyzer,
     ): void {
         $lock = Cache::lock("diagnostic:{$this->sessionId}", $this->timeout + 30);
         if (! $lock->get()) {
@@ -120,7 +124,17 @@ class AnalyzeDiagnosticSession implements ShouldQueue
 
             if (($engineSound = $activeMedia->firstWhere('media_kind', 'engine_sound')) && empty($manifest['untrustedEvidence']['engineSoundObservations'])) {
                 $this->checkpoint($session, DiagnosticStep::AnalyzingSound, 30);
-                $result = $runs->record($session, 'audio_understanding', $this->attempts(), fn () => $audio->understand($engineSound->storage_disk, $engineSound->storage_path, $engineSound->mime_type, $safetyId));
+                $acoustic = $this->acousticAnalysis($audioAnalyzer, $engineSound, $session);
+                $audioContext = [
+                    'vehicle' => $manifest['vehicle'] ?? null,
+                    'ownerReport' => [
+                        'description' => Str::limit((string) ($manifest['untrustedEvidence']['description'] ?? ''), 600),
+                        'selectedSymptoms' => $manifest['untrustedEvidence']['selectedSymptoms'] ?? [],
+                        'spokenDescription' => Str::limit((string) data_get($manifest, 'untrustedEvidence.spokenDescription.text', ''), 600),
+                    ],
+                    'acousticAnalysis' => $acoustic,
+                ];
+                $result = $runs->record($session, 'audio_understanding', $this->attempts(), fn () => $audio->understand($engineSound->storage_disk, $engineSound->storage_path, $engineSound->mime_type, $safetyId, $audioContext));
                 $audioData = $result->data;
                 $confidenceCap = match ($audioData['quality'] ?? 'poor') {
                     'strong' => 0.75, 'moderate' => 0.65, 'limited' => 0.50, default => 0.35,
@@ -132,7 +146,7 @@ class AnalyzeDiagnosticSession implements ShouldQueue
 
                     return $observation;
                 })->all();
-                $manifest['untrustedEvidence']['engineSoundObservations'] = ['sourceMediaId' => (string) $engineSound->id, ...$audioData];
+                $manifest['untrustedEvidence']['engineSoundObservations'] = ['sourceMediaId' => (string) $engineSound->id, ...$audioData, 'acousticAnalysis' => $acoustic];
                 $this->persistObservations($engineSound, $result, 'engine_audio', $audioData['observations']);
                 $session->update(['input_manifest' => $manifest]);
             }
@@ -258,6 +272,27 @@ class AnalyzeDiagnosticSession implements ShouldQueue
         });
     }
 
+    /** Server measurements of the engine recording, or null when it cannot be read as PCM WAV. */
+    private function acousticAnalysis(EngineAudioAnalyzer $analyzer, DiagnosticMedia $media, DiagnosticSession $session): ?array
+    {
+        $rpm = $session->obdSnapshots->pluck('rpm')->filter(fn ($value) => is_numeric($value) && (float) $value > 0)->map(fn ($value) => (float) $value);
+        try {
+            return $analyzer->analyze((string) Storage::disk($media->storage_disk)->get($media->storage_path), $rpm->isEmpty() ? null : $rpm->avg());
+        } catch (Throwable $e) {
+            Log::info('engine_audio_analysis_skipped', ['session_id' => $session->id, 'media_id' => $media->id, 'reason' => $e->getMessage()]);
+
+            return null;
+        }
+    }
+
+    private function timeRange(array $observation): ?array
+    {
+        $start = $observation['startSeconds'] ?? null;
+        $end = $observation['endSeconds'] ?? null;
+
+        return is_numeric($start) || is_numeric($end) ? ['startSeconds' => is_numeric($start) ? (float) $start : null, 'endSeconds' => is_numeric($end) ? (float) $end : null] : null;
+    }
+
     private function persistObservations(DiagnosticMedia $media, AiProviderResult $result, string $type, array $observations): void
     {
         $runId = $result->metadata['aiRunId'] ?? null;
@@ -280,7 +315,7 @@ class AnalyzeDiagnosticSession implements ShouldQueue
                     'diagnostic_media_id' => $media->id, 'ai_run_id' => $runId, 'observation_type' => $type,
                     'canonical_code' => isset($observation['code']) ? mb_substr((string) $observation['code'], 0, 100) : null,
                     'confidence' => $confidence, 'reliability' => min($confidence, $type === 'engine_audio' ? 0.65 : 0.85),
-                    'text_en' => $textEn, 'text_ar' => $textAr, 'bounding_box_or_time_range' => $observation['boundingBox'] ?? null,
+                    'text_en' => $textEn, 'text_ar' => $textAr, 'bounding_box_or_time_range' => $observation['boundingBox'] ?? $this->timeRange($observation),
                 ]);
             }
         });

@@ -7,6 +7,7 @@ use App\Services\Diagnostics\DiagnosticReportValidator;
 use App\Services\Diagnostics\DiagnosticSafetyPolicy;
 use App\Services\Diagnostics\ObdNormalizer;
 use App\Services\Pricing\ServiceEstimateCalculator;
+use App\Support\AnatomyParts;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Tests\Fakes\FakeAiProviders;
@@ -33,6 +34,32 @@ class DiagnosticsDomainTest extends TestCase
         $this->assertContains($safe['drivingRecommendation'], ['stopImmediately', 'towRequired']);
         $this->assertTrue($safe['professionalInspectionRequired']);
         $this->assertCount(1, $safe['_safety']['quarantinedActions']);
+    }
+
+    public function test_report_validator_keeps_only_known_anatomy_part_ids(): void
+    {
+        $report = FakeAiProviders::report();
+        $report['suspectedFaults'][0]['anatomyPartIds'] = ['brake_pad', 'not_a_part', 'brake_pad', 7, 'brake_disc', 'radiator', 'thermostat', 'spark_plug'];
+        $validated = app(DiagnosticReportValidator::class)->validate($report);
+        $this->assertSame(['brake_pad', 'brake_disc', 'radiator', 'thermostat'], $validated['suspectedFaults'][0]['anatomyPartIds']);
+
+        unset($report['suspectedFaults'][0]['anatomyPartIds']);
+        $this->expectException(ValidationException::class);
+        app(DiagnosticReportValidator::class)->validate($report);
+    }
+
+    public function test_diagnostic_schema_limits_anatomy_part_ids_to_the_app_catalog(): void
+    {
+        $format = json_decode((string) file_get_contents(resource_path('ai/diagnostic_report.schema.json')), true, 512, JSON_THROW_ON_ERROR);
+        $fault = $format['schema']['$defs']['fault'];
+        $this->assertContains('anatomyPartIds', $fault['required']);
+        $this->assertSame(array_keys($fault['properties']), $fault['required']);
+        $ids = AnatomyParts::ids();
+        $this->assertCount(count(array_unique($ids)), $ids);
+        $this->assertContains('brake_pad', $ids);
+        // Structured Outputs limits large enums to 1,000 values and 15,000 characters.
+        $this->assertLessThanOrEqual(1000, count($ids));
+        $this->assertLessThanOrEqual(15000, array_sum(array_map('strlen', $ids)));
     }
 
     public function test_strict_report_validator_accepts_contract_and_rejects_invalid_enum(): void

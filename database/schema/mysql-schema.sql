@@ -361,6 +361,7 @@ alter table `drive_invites` add constraint `drive_invites_referred_by_foreign` f
 alter table `drive_invites` add unique `drive_invites_code_unique`(`code`);
 create table `drive_receipts` (`record_id` char(26) not null, `encrypted` longtext not null, `created_at` timestamp null, `updated_at` timestamp null, primary key (`record_id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci';
 alter table `drive_receipts` add constraint `drive_receipts_record_id_foreign` foreign key (`record_id`) references `vehicle_maintenance_records` (`id`) on delete cascade;
+alter table `suspected_faults` add `anatomy_part_ids` json null after `severity`;
 create table `migrations` (`id` int unsigned not null auto_increment primary key, `migration` varchar(255) not null, `batch` int not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci';
 insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000000_create_users_table', 1);
 insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000001_create_cache_table', 1);
@@ -384,4 +385,5 @@ insert into `migrations` (`migration`, `batch`) values ('2026_10_16_000001_creat
 insert into `migrations` (`migration`, `batch`) values ('2026_10_19_200000_create_kashier_orders_table', 1);
 insert into `migrations` (`migration`, `batch`) values ('2026_10_22_000100_make_vehicle_details_optional', 1);
 insert into `migrations` (`migration`, `batch`) values ('2026_12_14_000001_add_drive_services', 1);
+insert into `migrations` (`migration`, `batch`) values ('2026_12_18_000100_add_anatomy_part_ids_to_suspected_faults', 1);
 SET FOREIGN_KEY_CHECKS=1;

@@ -39,14 +39,15 @@
         }
       },
       "fault": {
-        "type": "object", "additionalProperties": false, "required": ["canonicalCode", "obdCode", "title", "description", "confidence", "severity", "evidence", "possibleCauses", "recommendedActions", "recommendedParts"],
+        "type": "object", "additionalProperties": false, "required": ["canonicalCode", "obdCode", "title", "description", "confidence", "severity", "evidence", "possibleCauses", "recommendedActions", "recommendedParts", "anatomyPartIds"],
         "properties": {
           "canonicalCode": {"type": "string"}, "obdCode": {"type": ["string", "null"]}, "title": {"$ref": "#/$defs/bilingualText"}, "description": {"$ref": "#/$defs/bilingualText"},
           "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "severity": {"type": "string", "enum": ["low", "medium", "high", "critical", "unknown"]},
           "evidence": {"type": "array", "maxItems": 12, "items": {"$ref": "#/$defs/evidence"}},
           "possibleCauses": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/bilingualText"}},
           "recommendedActions": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/action"}},
-          "recommendedParts": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/part"}}
+          "recommendedParts": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/part"}},
+          "anatomyPartIds": {"type": "array", "maxItems": 4, "description": "IDs of the illustrated vehicle components this fault most likely involves, most likely first. Choose the most specific matching ID. Use an empty array when no listed component fits.", "items": {"type": "string"}}
         }
       },
       "safeAction": {"type": "object", "additionalProperties": false, "required": ["text", "stopCondition"], "properties": {"text": {"$ref": "#/$defs/bilingualText"}, "stopCondition": {"$ref": "#/$defs/bilingualText"}}},

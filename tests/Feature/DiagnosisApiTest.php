@@ -222,6 +222,7 @@ class DiagnosisApiTest extends ApiTestCase
         $this->assertSame('queued', $search?->status);
         $this->getJson("/api/v1/reports/$report->id")
             ->assertOk()
+            ->assertJsonPath('data.suspectedFaults.0.anatomyPartIds', ['spark_plug', 'ignition_coil'])
             ->assertJsonPath('data.estimateStatus', 'queued')
             ->assertJsonPath('data.serviceEstimate', null);
         Queue::assertPushed(RefreshServiceEstimate::class, fn (RefreshServiceEstimate $job) => $job->reportId === $report->id && $job->priceSearchId === $search->id);

@@ -30,7 +30,7 @@ class DiagnosticReportPersister
             }
 
             foreach ($data['suspectedFaults'] as $faultIndex => $faultData) {
-                $fault = $report->faults()->create(['canonical_fault_code' => $faultData['canonicalCode'], 'obd_code' => $faultData['obdCode'], 'confidence' => $faultData['confidence'], 'severity' => $faultData['severity'], 'sort_order' => $faultIndex]);
+                $fault = $report->faults()->create(['canonical_fault_code' => $faultData['canonicalCode'], 'obd_code' => $faultData['obdCode'], 'confidence' => $faultData['confidence'], 'severity' => $faultData['severity'], 'anatomy_part_ids' => $faultData['anatomyPartIds'] ?? [], 'sort_order' => $faultIndex]);
                 foreach (['en', 'ar'] as $locale) {
                     $fault->translations()->create(['locale' => $locale, 'title' => $faultData['title'][$locale], 'description' => $faultData['description'][$locale]]);
                 }

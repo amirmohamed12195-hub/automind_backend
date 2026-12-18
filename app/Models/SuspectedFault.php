@@ -8,7 +8,7 @@ class SuspectedFault extends UlidModel
 {
     protected function casts(): array
     {
-        return ['confidence' => 'float'];
+        return ['confidence' => 'float', 'anatomy_part_ids' => 'array'];
     }
 
     /** @return HasMany<SuspectedFaultTranslation, $this> */

@@ -14,6 +14,8 @@ class FakeAiProviders implements AiDiagnosticProvider, AudioUnderstandingProvide
 {
     public array $calls = [];
 
+    public array $audioContexts = [];
+
     public function synthesize(array $evidenceManifest, string $safetyIdentifier): AiProviderResult
     {
         $this->calls[] = ['synthesize', $evidenceManifest, $safetyIdentifier];
@@ -21,9 +23,10 @@ class FakeAiProviders implements AiDiagnosticProvider, AudioUnderstandingProvide
         return new AiProviderResult(self::report(), 'resp_test', 'fake-diagnostic', '/v1/responses', ['inputTokens' => 100, 'outputTokens' => 200]);
     }
 
-    public function understand(string $disk, string $path, string $mimeType, string $safetyIdentifier): AiProviderResult
+    public function understand(string $disk, string $path, string $mimeType, string $safetyIdentifier, array $context = []): AiProviderResult
     {
         $this->calls[] = ['audio'];
+        $this->audioContexts[] = $context;
 
         return new AiProviderResult(['quality' => 'moderate', 'observations' => [['code' => 'rhythmic_variation', 'confidence' => 0.55, 'textEn' => 'A rhythmic variation is audible.', 'textAr' => 'يمكن سماع تفاوت إيقاعي.']]], 'resp_audio', 'fake-audio', '/v1/chat/completions');
     }
@@ -82,7 +85,7 @@ class FakeAiProviders implements AiDiagnosticProvider, AudioUnderstandingProvide
                 'confidence' => 0.82, 'severity' => 'high',
                 'evidence' => [['sourceType' => 'text', 'referenceId' => null, 'observation' => ['en' => 'The user reports shaking.', 'ar' => 'أبلغ المستخدم عن اهتزاز.'], 'reliability' => 0.7]],
                 'possibleCauses' => [['en' => 'Ignition or fuel delivery issue', 'ar' => 'مشكلة في الإشعال أو توصيل الوقود']],
-                'recommendedActions' => [], 'recommendedParts' => [],
+                'recommendedActions' => [], 'recommendedParts' => [], 'anatomyPartIds' => ['spark_plug', 'ignition_coil'],
             ]],
             'safeChecks' => [['text' => ['en' => 'With the engine off and cool, check whether the fuel cap is secure.', 'ar' => 'بعد إيقاف المحرك وبرودته، تحقق من إحكام غطاء الوقود.'], 'stopCondition' => ['en' => 'Stop if fuel or strong fumes are present.', 'ar' => 'توقف إذا وُجد وقود أو رائحة أبخرة قوية.']]],
             'recommendedActions' => [['code' => 'professional_inspection', 'text' => ['en' => 'Arrange a professional diagnostic inspection.', 'ar' => 'رتب فحصاً تشخيصياً متخصصاً.'], 'priority' => 1, 'professionalRequired' => true]],
