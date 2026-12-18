@@ -93,10 +93,22 @@ class ReferenceDataSeeder extends Seeder
             true,
             flags: JSON_THROW_ON_ERROR,
         );
+        // Inferred years for models the catalog leaves undated (tool/infer_vehicle_model_years.py in the app repo).
+        $inferredYears = [];
+        if (is_file(database_path('data/vehicle_model_years.json'))) {
+            $inferredYears = json_decode(file_get_contents(database_path('data/vehicle_model_years.json')), true, flags: JSON_THROW_ON_ERROR)['makes'] ?? [];
+        }
         $makeIds = VehicleMake::query()->pluck('id', 'code');
         $timestamp = now();
 
         foreach ($modelCatalog['makes'] as $makeCode => $models) {
+            $models = array_map(function (array $model) use ($inferredYears, $makeCode): array {
+                $inferred = $inferredYears[$makeCode][$model['code']] ?? null;
+
+                return $model['start_year'] === null && $inferred
+                    ? ['start_year' => $inferred['start_year'], 'end_year' => $inferred['end_year']] + $model
+                    : $model;
+            }, $models);
             $makeId = $makeIds->get($makeCode);
             if (! $makeId) {
                 throw new \RuntimeException("Vehicle model catalog references unknown make [$makeCode].");
@@ -166,6 +178,19 @@ class ReferenceDataSeeder extends Seeder
                 );
             }
         }
+
+        // Keep each undated model's placeholder generation in step with the model's years.
+        VehicleModelGeneration::query()
+            ->where('data_source', 'catalog-range')
+            ->where('code', 'default')
+            ->with('model')
+            ->chunkById(500, function ($generations) use ($timestamp): void {
+                foreach ($generations as $generation) {
+                    if ($generation->model && ($generation->start_year !== $generation->model->start_year || $generation->end_year !== $generation->model->end_year)) {
+                        $generation->forceFill(['start_year' => $generation->model->start_year, 'end_year' => $generation->model->end_year, 'updated_at' => $timestamp])->save();
+                    }
+                }
+            });
 
         VehicleModel::query()
             ->whereDoesntHave('generations')

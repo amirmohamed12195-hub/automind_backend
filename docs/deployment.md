@@ -88,11 +88,12 @@ saved and the failure occurred while serializing its response; refresh the
 profile after rebuilding the cache.
 
 The vehicle catalog contains one or more production-era/body-shape records for
-every model. The scheduler downloads licensed Wikimedia Commons thumbnails in
-small hourly batches and retains author, license, and source attribution. Until
-a generation photo passes the match and license checks, API clients receive the
-local make logo. To fill the backlog immediately on a host with adequate disk
-and network capacity, run:
+every model. Vehicle pictures come from reviewed, transparent cutouts imported
+with `automind:import-vehicle-png` (see `docs/vehicle-png.md`). The scheduler no
+longer downloads Commons photos, because those keep their backgrounds. A cutout
+covers its own years and the rest of the body generation it was taken from.
+Without a match, API clients receive the local make logo. The legacy photo sync
+can still be run by hand:
 
 ```bash
 php artisan automind:sync-vehicle-images --limit=0
@@ -280,7 +281,7 @@ The included Compose stack is a development/smoke environment. Copy `.env.exampl
 - Probe `/health?type=liveness` for process health and `/health?type=readiness` for MySQL, Redis, storage, and queue dependencies. Health checks never call OpenAI.
 - Ship structured JSON logs centrally; alert on 5xx rate, p95/p99 latency, queue delay, failed jobs, provider failure/refusal/schema rate, missing price sources, and approximate daily AI spend.
 - Run `queue:work` with bounded timeout/tries and a supervisor that restarts clean exits. Use `queue:restart` during deploys.
-- Run the scheduler every minute or use `schedule:work`; monitor its heartbeat. It sends maintenance reminders, enforces retention, and progressively fills the licensed vehicle-generation photo catalog.
+- Run the scheduler every minute or use `schedule:work`; monitor its heartbeat. It sends maintenance reminders and enforces retention.
 - Register the exact public OpenAI webhook URL and rotate its secret using an overlap window. Rotate OAuth, push, storage, database, and provider credentials with documented owners.
 - Before exposing service estimates, use the audited admin endpoints to append current currency evidence at `/admin/currency-rates` and market/service-specific labor hours plus hourly-rate ranges at `/admin/labor-rate-sources`. Use canonical part codes or `default` for a whole-job labor basis; expire superseded labor records instead of silently guessing values.
 - Back up before risky migrations. Verify the SQL export using `php scripts/export-mysql-schema.php --check` in the built release.

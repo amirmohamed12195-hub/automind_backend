@@ -13,7 +13,7 @@ use Throwable;
 
 class ImportVehiclePng extends Command
 {
-    protected $signature = 'automind:import-vehicle-png {manifest} {--apply : Publish the verified files} {--public-images : Use the public images directory on shared hosting}';
+    protected $signature = 'automind:import-vehicle-png {manifest} {--apply : Publish the verified files} {--public-images : Use the public images directory on shared hosting} {--replace : Allow a new image for an already imported identical year range}';
 
     protected $description = 'Validate reviewed, licensed vehicle cutouts. Dry run unless --apply is supplied.';
 
@@ -85,7 +85,8 @@ class ImportVehiclePng extends Command
     private function checkRange(VehicleModel $model, int $start, int $end, string $code, string $hash): void
     {
         foreach ($model->generations()->where(fn ($q) => $q->where('code', $code)->orWhere(fn ($q) => $q->where('data_source', VehicleModelGeneration::REVIEWED_PNG)->where('start_year', '<=', $end)->where('end_year', '>=', $start)))->get() as $g) {
-            if ($g->data_source !== VehicleModelGeneration::REVIEWED_PNG || $g->code !== $code || $g->image_sha256 !== $hash) {
+            $sameRange = $g->data_source === VehicleModelGeneration::REVIEWED_PNG && $g->code === $code;
+            if (! $sameRange || ($g->image_sha256 !== $hash && ! $this->option('replace'))) {
                 throw new RuntimeException('Conflicts with an existing approved range or image.');
             }
         }

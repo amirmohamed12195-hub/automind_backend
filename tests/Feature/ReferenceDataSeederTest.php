@@ -46,6 +46,19 @@ class ReferenceDataSeederTest extends ApiTestCase
             ->all());
         $this->assertSame(0, VehicleModel::query()->whereDoesntHave('generations')->count());
         $this->assertSame(6595, VehicleModelGeneration::query()->where('data_source', 'vehicle-makes-models')->count());
+        // Undated catalog models take inferred years; dated ones keep their own.
+        $inferred = json_decode(file_get_contents(database_path('data/vehicle_model_years.json')), true)['makes'];
+        $spider = VehicleModel::query()->where('code', '124-spider')->whereHas('make', fn ($q) => $q->where('code', 'abarth'))->firstOrFail();
+        $this->assertSame([$inferred['abarth']['124-spider']['start_year'], $inferred['abarth']['124-spider']['end_year']], [$spider->start_year, $spider->end_year]);
+        $default = $spider->generations()->where('code', 'default')->firstOrFail();
+        $this->assertSame([$spider->start_year, $spider->end_year], [$default->start_year, $default->end_year]);
+        $stillUndated = collect(json_decode(file_get_contents(database_path('data/vehicle_models.json')), true)['makes'])
+            ->flatMap(fn (array $models, string $make) => array_map(fn (array $m) => [$make, $m], $models))
+            ->filter(fn (array $row) => $row[1]['start_year'] === null && ! isset($inferred[$row[0]][$row[1]['code']]))
+            ->count();
+        $this->assertSame($stillUndated, VehicleModel::query()->whereNull('start_year')->count());
+        $this->assertSame(0, VehicleModelGeneration::query()->where('data_source', 'catalog-range')->where('code', 'default')
+            ->whereHas('model', fn ($q) => $q->whereColumn('vehicle_models.start_year', '!=', 'vehicle_model_generations.start_year'))->count());
         $this->assertSame(9, $firstCounts[3]);
         $this->assertSame(15, $firstCounts[4]);
         $this->assertSame(10, $firstCounts[5]);

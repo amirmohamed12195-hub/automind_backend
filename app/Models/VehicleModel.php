@@ -76,23 +76,18 @@ class VehicleModel extends UlidModel
         })->first();
     }
 
+    /** A cutout from a year this many years away may stand in when the model has no generation data. */
+    public const NEAREST_CUTOUT_YEARS = 3;
+
     public function displayImage(?int $year = null, ?VehicleMake $make = null): array
     {
         $generation = $this->generationForYear($year);
-        $imageUrl = $generation?->imageUrl();
 
-        if ($imageUrl) {
-            return [
-                'url' => $imageUrl,
-                'type' => 'model_photo',
-                'generation' => $generation,
-                'attribution' => $generation->attribution(),
-            ];
-        }
-
-        // With no year chosen yet, show the newest reviewed cutout rather than the brand logo.
-        // The catalog generation stays the selected one; the cutout is only the picture.
-        $cutout = $year === null ? $this->latestReviewedCutout() : null;
+        // Transparent reviewed cutouts come first. An exact year range wins; otherwise a cutout of the
+        // same body generation, so the picture keeps the right shape. The selected generation is kept.
+        $cutout = $generation?->data_source === VehicleModelGeneration::REVIEWED_PNG && $generation->image_path
+            ? $generation
+            : $this->fallbackCutout($year);
         $cutoutUrl = $cutout?->imageUrl();
         if ($cutoutUrl) {
             return [
@@ -100,6 +95,16 @@ class VehicleModel extends UlidModel
                 'type' => 'model_photo',
                 'generation' => $generation,
                 'attribution' => $cutout->attribution(),
+            ];
+        }
+
+        $imageUrl = $generation?->imageUrl();
+        if ($imageUrl) {
+            return [
+                'url' => $imageUrl,
+                'type' => 'model_photo',
+                'generation' => $generation,
+                'attribution' => $generation->attribution(),
             ];
         }
 
@@ -113,17 +118,42 @@ class VehicleModel extends UlidModel
         ];
     }
 
-    private function latestReviewedCutout(): ?VehicleModelGeneration
+    /**
+     * Without a year: the newest cutout. With a year: a cutout taken inside the catalog generation that
+     * covers the year, or, when the model has no generation data, the nearest cutout within a few years.
+     */
+    private function fallbackCutout(?int $year): ?VehicleModelGeneration
     {
         if (! $this->relationLoaded('generations') && ! self::generationCatalogAvailable()) {
             return null;
         }
-
+        /** @var Collection<int, VehicleModelGeneration> $generations */
         $generations = $this->relationLoaded('generations') ? $this->generations : $this->generations()->get();
+        $cutouts = $generations->filter(fn (VehicleModelGeneration $g): bool => $g->data_source === VehicleModelGeneration::REVIEWED_PNG && (bool) $g->image_path);
+        if ($cutouts->isEmpty()) {
+            return null;
+        }
+        if ($year === null) {
+            return $cutouts->sortByDesc(fn (VehicleModelGeneration $g): int => $g->end_year ?? 9999)->first();
+        }
 
-        return $generations
-            ->filter(fn (VehicleModelGeneration $g): bool => $g->data_source === VehicleModelGeneration::REVIEWED_PNG && $g->image_path)
-            ->sortByDesc(fn (VehicleModelGeneration $g): int => $g->end_year ?? 9999)
+        $distance = fn (VehicleModelGeneration $g): int => $g->includesYear($year)
+            ? 0
+            : min(abs(($g->start_year ?? $year) - $year), abs(($g->end_year ?? $year) - $year));
+        $catalog = $generations->filter(fn (VehicleModelGeneration $g): bool => $g->data_source === VehicleModelGeneration::CATALOG_GENERATIONS && $g->start_year !== null);
+
+        if ($catalog->isNotEmpty()) {
+            $containing = $catalog->filter(fn (VehicleModelGeneration $g): bool => $g->includesYear($year));
+            $candidates = $cutouts->filter(fn (VehicleModelGeneration $c): bool => $containing->contains(
+                fn (VehicleModelGeneration $g): bool => $c->start_year !== null && $c->end_year !== null
+                    && $g->includesYear($c->start_year) && $g->includesYear($c->end_year)
+            ));
+        } else {
+            $candidates = $cutouts->filter(fn (VehicleModelGeneration $c): bool => $distance($c) <= self::NEAREST_CUTOUT_YEARS);
+        }
+
+        return $candidates
+            ->sortBy([fn ($a, $b) => $distance($a) <=> $distance($b), fn ($a, $b) => ($b->end_year ?? 0) <=> ($a->end_year ?? 0)])
             ->first();
     }
 

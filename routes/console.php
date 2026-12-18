@@ -11,8 +11,8 @@ Schedule::job(new SendMaintenanceReminders, 'maintenance-reminders')->dailyAt('0
 Schedule::job(new PurgeExpiredData, 'maintenance-reminders')->dailyAt('02:00')->withoutOverlapping()->onOneServer();
 Schedule::command('automind:billing-sweep')->everyFiveMinutes()->withoutOverlapping()->onOneServer();
 Schedule::job(new ReleaseStaleReportReservations, 'maintenance-reminders')->hourly()->withoutOverlapping()->onOneServer();
-Schedule::command('automind:sync-vehicle-images --limit=100')->hourly()->withoutOverlapping()->onOneServer();
-Schedule::command('automind:sync-vehicle-images --retry-missing --limit=100')->monthly()->withoutOverlapping()->onOneServer();
+// Vehicle pictures now come only from reviewed transparent cutouts (automind:import-vehicle-png).
+// automind:sync-vehicle-images stays available for manual runs; its Commons photos keep their backgrounds.
 Schedule::call(function (): void {
     DeviceToken::query()
         ->where('enabled', true)

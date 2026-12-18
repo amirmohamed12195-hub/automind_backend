@@ -19,7 +19,7 @@ php artisan automind:import-vehicle-png /private/batch/manifest.json
 php artisan automind:import-vehicle-png /private/batch/manifest.json --apply
 ```
 
-Apply writes public content-addressed objects to VEHICLE_IMAGE_DISK. Each row commits separately. Retry the same manifest after interruption. Overlapping approved ranges and changed images in the same range are refused. Existing catalog images remain as fallback. Check /api/v1/vehicle-catalog/makes/{make}/models?year={year} and the saved vehicle on both sides of the year boundaries. The client prefers the owner's personal photo when available.
+Apply writes public content-addressed objects to VEHICLE_IMAGE_DISK. Each row commits separately. Retry the same manifest after interruption. Overlapping approved ranges are refused. A changed image for an identical range is refused unless you pass --replace, which swaps only that range's image. Existing catalog images remain as fallback. Check /api/v1/vehicle-catalog/makes/{make}/models?year={year} and the saved vehicle on both sides of the year boundaries. The client prefers the owner's personal photo when available.
 
 On shared hosts that block /storage, pass --public-images during both preflight and import. This stores only verified cutouts in public/images/vehicle-models/reviewed. The manifest and original source files stay outside the web root.
 

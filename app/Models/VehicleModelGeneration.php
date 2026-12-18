@@ -10,6 +10,9 @@ class VehicleModelGeneration extends UlidModel
 {
     public const REVIEWED_PNG = 'reviewed-png';
 
+    /** Body generations with real year bounds, imported from the vehicle-makes-models dataset. */
+    public const CATALOG_GENERATIONS = 'vehicle-makes-models';
+
     protected function casts(): array
     {
         return [
