@@ -35,9 +35,15 @@ class ReferenceDataSeederTest extends ApiTestCase
             MaintenanceServiceDefinition::query()->count(),
             MechanicSpecialty::query()->count(),
         ]);
-        $this->assertSame(184, $firstCounts[0]);
-        $this->assertSame(5904, $firstCounts[1]);
-        $this->assertSame(10181, $firstCounts[2]);
+        $this->assertSame(200, $firstCounts[0]);
+        $this->assertSame(6220, $firstCounts[1]);
+        $this->assertSame(10497, $firstCounts[2]);
+        // Post-2000 additions bring their own makes, each with a text logo.
+        $groove = VehicleModel::query()->where('code', 'groove')->whereHas('make', fn ($q) => $q->where('code', 'chevrolet'))->firstOrFail();
+        $this->assertSame([2020, null], [$groove->start_year, $groove->end_year]);
+        $gac = VehicleMake::query()->where('code', 'gac')->firstOrFail();
+        $this->assertSame('images/vehicle-makes/gac-logo.svg', $gac->logo_path);
+        $this->assertTrue($gac->models()->where('code', 'gs8')->exists());
         $this->assertSame(0, VehicleMake::query()->whereDoesntHave('models')->count());
         $this->assertSame(0, VehicleMake::query()->whereNull('logo_path')->count());
         $this->assertSame([], VehicleMake::query()->pluck('logo_path')
@@ -65,7 +71,7 @@ class ReferenceDataSeederTest extends ApiTestCase
 
         $this->getJson('/api/v1/vehicle-catalog/makes')
             ->assertOk()
-            ->assertJsonCount(184, 'data')
+            ->assertJsonCount(200, 'data')
             ->assertJsonFragment([
                 'code' => 'toyota',
                 'name' => 'Toyota',

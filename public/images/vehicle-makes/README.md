@@ -10,3 +10,11 @@ only to identify vehicle makes. See `LICENSE` for the full notice.
 
 The assets are designed for display on a white or very light neutral
 background.
+
+## Text logos
+
+The makes added by `database/data/vehicle_model_additions.json` (GAC, Exeed,
+Kaiyi, Soueast, Bestune, Lynk & Co, Wuling, Baojun, Foton, Haima, Lifan, WEY,
+Tank, Voyah, Neta and Li Auto) have no logo in the VehicleSpecs.io set. Their
+`<code>-logo.svg` files are plain text wordmarks of the make name, written by
+AutoMind, so they carry no third-party artwork.

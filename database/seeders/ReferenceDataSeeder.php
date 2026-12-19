@@ -93,6 +93,28 @@ class ReferenceDataSeeder extends Seeder
             true,
             flags: JSON_THROW_ON_ERROR,
         );
+        // Post-2000 nameplates the snapshot misses, plus the makes they need (each with a text logo).
+        /** @var array{new_makes: array<string, array{name_en: string, name_ar: string}>, makes: array<string, array<int, array{code: string, name_en: string, name_ar: string, start_year: int|null, end_year: int|null}>>} $additions */
+        $additions = json_decode(
+            file_get_contents(database_path('data/vehicle_model_additions.json')),
+            true,
+            flags: JSON_THROW_ON_ERROR,
+        );
+        foreach ($additions['new_makes'] as $code => $make) {
+            VehicleMake::query()->updateOrCreate(
+                ['code' => $code],
+                [
+                    'name_en' => $make['name_en'],
+                    'name_ar' => $make['name_ar'],
+                    'logo_path' => 'images/vehicle-makes/'.$code.'-logo.svg',
+                    'active' => true,
+                ],
+            );
+        }
+        foreach ($additions['makes'] as $makeCode => $models) {
+            $modelCatalog['makes'][$makeCode] = array_merge($modelCatalog['makes'][$makeCode] ?? [], $models);
+        }
+
         // Inferred years for models the catalog leaves undated (tool/infer_vehicle_model_years.py in the app repo).
         $inferredYears = [];
         if (is_file(database_path('data/vehicle_model_years.json'))) {
