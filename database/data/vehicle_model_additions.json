@@ -4,7 +4,8 @@
   "sources": [
    "Wikidata (CC0) automobile models by manufacturer, with production years where Wikidata gives them",
    "@meterapp/vehicle-db 2.147.0 (CC BY 4.0) passenger and MPV nameplates seen in registration and fuel-economy data",
-   "Manual review against the existing catalog to drop chassis codes, trims, concepts and duplicates"
+   "Manual review against the existing catalog to drop chassis codes, trims, concepts and duplicates",
+   "English Wikipedia infoboxes and Egyptian listings (YallaMotor, Hatla2ee, ContactCars) for production and market years of 23 nameplates common in Egypt, added 2026-12-21"
   ],
   "generated": "2026-12-18"
  },
@@ -119,6 +120,20 @@
     "name_ar": "Senova D70",
     "start_year": 2013,
     "end_year": null
+   },
+   {
+    "code": "x3",
+    "name_en": "X3",
+    "name_ar": "X3",
+    "start_year": 2020,
+    "end_year": null
+   },
+   {
+    "code": "u5",
+    "name_en": "U5",
+    "name_ar": "U5",
+    "start_year": 2018,
+    "end_year": null
    }
   ],
   "baojun": [
@@ -227,6 +242,20 @@
     "name_en": "T99",
     "name_ar": "T99",
     "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "t33",
+    "name_en": "T33",
+    "name_ar": "T33",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "t90",
+    "name_en": "T90",
+    "name_ar": "T90",
+    "start_year": 2023,
     "end_year": null
    }
   ],
@@ -402,6 +431,20 @@
     "name_ar": "QQ Ice Cream",
     "start_year": 2022,
     "end_year": null
+   },
+   {
+    "code": "arrizo-8",
+    "name_en": "Arrizo 8",
+    "name_ar": "أريزو 8",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "envy",
+    "name_en": "Envy",
+    "name_ar": "إنفي",
+    "start_year": 2013,
+    "end_year": 2020
    }
   ],
   "chevrolet": [
@@ -495,6 +538,13 @@
     "name_ar": "Zafira",
     "start_year": 2001,
     "end_year": 2012
+   },
+   {
+    "code": "lanos",
+    "name_en": "Lanos",
+    "name_ar": "لانوس",
+    "start_year": 2007,
+    "end_year": 2020
    }
   ],
   "citroen": [
@@ -884,6 +934,13 @@
     "name_ar": "M8",
     "start_year": 2023,
     "end_year": null
+   },
+   {
+    "code": "gs5",
+    "name_en": "GS5",
+    "name_ar": "GS5",
+    "start_year": 2012,
+    "end_year": 2025
    }
   ],
   "geely": [
@@ -970,6 +1027,41 @@
     "name_ar": "Xingrui",
     "start_year": 2020,
     "end_year": null
+   },
+   {
+    "code": "monjaro",
+    "name_en": "Monjaro",
+    "name_ar": "مونجارو",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "tugella",
+    "name_en": "Tugella",
+    "name_ar": "توجيلا",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "starray",
+    "name_en": "Starray",
+    "name_ar": "ستاراي",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "geometry-c",
+    "name_en": "Geometry C",
+    "name_ar": "جيومتري C",
+    "start_year": 2020,
+    "end_year": 2024
+   },
+   {
+    "code": "pandino",
+    "name_en": "Pandino",
+    "name_ar": "باندينو",
+    "start_year": 2010,
+    "end_year": 2018
    }
   ],
   "great-wall": [
@@ -1525,6 +1617,27 @@
     "name_ar": "Hector Plus",
     "start_year": 2020,
     "end_year": null
+   },
+   {
+    "code": "7",
+    "name_en": "MG 7",
+    "name_ar": "إم جي 7",
+    "start_year": 2007,
+    "end_year": null
+   },
+   {
+    "code": "rx9",
+    "name_en": "RX9",
+    "name_ar": "RX9",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "whale",
+    "name_en": "Whale",
+    "name_ar": "ويل",
+    "start_year": 2024,
+    "end_year": null
    }
   ],
   "mitsubishi": [
@@ -1854,6 +1967,20 @@
     "name_ar": "V5",
     "start_year": 2012,
     "end_year": null
+   },
+   {
+    "code": "s06",
+    "name_en": "S06",
+    "name_ar": "S06",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "s08",
+    "name_en": "S08",
+    "name_ar": "S08",
+    "start_year": 2026,
+    "end_year": null
    }
   ],
   "suzuki": [
@@ -1884,6 +2011,13 @@
     "name_ar": "Palette",
     "start_year": 2008,
     "end_year": 2013
+   },
+   {
+    "code": "maruti",
+    "name_en": "Maruti",
+    "name_ar": "ماروتي",
+    "start_year": 1983,
+    "end_year": 2014
    }
   ],
   "tank": [
@@ -2384,6 +2518,40 @@
     "name_en": "Mix",
     "name_ar": "Mix",
     "start_year": 2024,
+    "end_year": null
+   }
+  ],
+  "daewoo": [
+   {
+    "code": "juliet",
+    "name_en": "Juliet",
+    "name_ar": "جولييت",
+    "start_year": 1998,
+    "end_year": 2006
+   }
+  ],
+  "deepal": [
+   {
+    "code": "l07",
+    "name_en": "L07",
+    "name_ar": "L07",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "g318",
+    "name_en": "G318",
+    "name_ar": "G318",
+    "start_year": 2024,
+    "end_year": null
+   }
+  ],
+  "xiaomi": [
+   {
+    "code": "yu7",
+    "name_en": "YU7",
+    "name_ar": "YU7",
+    "start_year": 2025,
     "end_year": null
    }
   ]
