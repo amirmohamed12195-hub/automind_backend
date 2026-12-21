@@ -21,7 +21,7 @@ php artisan automind:import-vehicle-png /private/batch/manifest.json --apply
 
 Apply writes public content-addressed objects to VEHICLE_IMAGE_DISK. Each row commits separately. Retry the same manifest after interruption. Overlapping approved ranges are refused. A changed image for an identical range is refused unless you pass --replace, which swaps only that range's image. Existing catalog images remain as fallback. Check /api/v1/vehicle-catalog/makes/{make}/models?year={year} and the saved vehicle on both sides of the year boundaries. The client prefers the owner's personal photo when available.
 
-On shared hosts that block /storage, pass --public-images during both preflight and import. This stores only verified cutouts in public/images/vehicle-models/reviewed. The manifest and original source files stay outside the web root.
+On shared hosts that block /storage, pass --public-images during both preflight and import. This stores only verified cutouts in vehicle-media/vehicle-models/reviewed when the vehicle-media folder exists in the application root, otherwise in public/images/vehicle-models/reviewed. Use vehicle-media on Hostinger: every deploy rebuilds public/ and deletes uploads inside it, even gitignored ones. The root .htaccess serves both folders at the same /images/vehicle-models/reviewed URL. Run php artisan config:cache after creating the folder. The manifest and original source files stay outside the web root.
 
 ## Audit
 

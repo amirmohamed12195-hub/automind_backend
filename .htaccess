@@ -15,7 +15,17 @@ DirectoryIndex index.php
     RewriteRule "^(?:app|bootstrap|config|database|docker|docs|node_modules|resources|routes|scripts|storage|tests|vendor)(?:/|$)" - [F,L,NC]
     RewriteRule "^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|redocly\.yaml|vite\.config\.js)$" - [F,L,NC]
 
+    # Hostinger rebuilds public/ on every deploy, so uploaded vehicle cutouts
+    # live in vehicle-media/ beside it and keep their /images URLs.
+    RewriteCond "%{DOCUMENT_ROOT}/vehicle-media/$1" -f
+    RewriteRule "^images/(vehicle-models/reviewed/[0-9a-f]{64}\.png)$" "vehicle-media/$1" [L]
+    RewriteRule "^vehicle-media/vehicle-models/reviewed/[0-9a-f]{64}\.png$" - [L]
+
     # Let public/.htaccess handle Laravel's front-controller routing.
     RewriteRule "^public(?:/|$)" - [L]
     RewriteRule "^(.*)$" "public/$1" [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
 </IfModule>

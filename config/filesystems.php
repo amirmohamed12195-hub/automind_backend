@@ -47,10 +47,11 @@ return [
             'report' => false,
         ],
 
-        // Only validated, content-addressed vehicle cutouts belong here.
+        // Only validated, content-addressed vehicle cutouts belong here. Where the
+        // deploy rebuilds public/, create vehicle-media/ and .htaccess serves it.
         'vehicle_cutouts' => [
             'driver' => 'local',
-            'root' => public_path('images'),
+            'root' => is_dir(base_path('vehicle-media')) ? base_path('vehicle-media') : public_path('images'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images',
             'visibility' => 'public',
             'throw' => true,
