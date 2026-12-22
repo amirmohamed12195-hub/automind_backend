@@ -27,8 +27,56 @@
     "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
+  "node_modules/@fontsource/tajawal/files/tajawal-arabic-500-normal.woff": {
+    "file": "assets/tajawal-arabic-500-normal-CbVEaYEW.woff",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-arabic-500-normal.woff"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-arabic-500-normal.woff2": {
+    "file": "assets/tajawal-arabic-500-normal-BZ8ojJNu.woff2",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-arabic-500-normal.woff2"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-arabic-800-normal.woff": {
+    "file": "assets/tajawal-arabic-800-normal-Bp_4IW2m.woff",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-arabic-800-normal.woff"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-arabic-800-normal.woff2": {
+    "file": "assets/tajawal-arabic-800-normal-TQp-UTiE.woff2",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-arabic-800-normal.woff2"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-arabic-900-normal.woff": {
+    "file": "assets/tajawal-arabic-900-normal-CHO_pm7-.woff",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-arabic-900-normal.woff"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-arabic-900-normal.woff2": {
+    "file": "assets/tajawal-arabic-900-normal-MgmkhdPX.woff2",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-arabic-900-normal.woff2"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-latin-500-normal.woff": {
+    "file": "assets/tajawal-latin-500-normal-DU9v6xgj.woff",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-latin-500-normal.woff2": {
+    "file": "assets/tajawal-latin-500-normal-CoYeBiSI.woff2",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-latin-800-normal.woff": {
+    "file": "assets/tajawal-latin-800-normal-Dm5jVIIh.woff",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-latin-800-normal.woff"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-latin-800-normal.woff2": {
+    "file": "assets/tajawal-latin-800-normal-CmI34b-g.woff2",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-latin-800-normal.woff2"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-latin-900-normal.woff": {
+    "file": "assets/tajawal-latin-900-normal-BsVXXeFR.woff",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-latin-900-normal.woff"
+  },
+  "node_modules/@fontsource/tajawal/files/tajawal-latin-900-normal.woff2": {
+    "file": "assets/tajawal-latin-900-normal-DURQZvFY.woff2",
+    "src": "node_modules/@fontsource/tajawal/files/tajawal-latin-900-normal.woff2"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-BFnOaGPI.css",
+    "file": "assets/app-Bq15kZoI.css",
     "name": "app",
     "names": [
       "app.css"
@@ -36,10 +84,39 @@
     "src": "resources/css/app.css",
     "isEntry": true
   },
+  "resources/css/landing.css": {
+    "file": "assets/landing-rpnjoXGI.css",
+    "name": "landing",
+    "names": [
+      "landing.css"
+    ],
+    "src": "resources/css/landing.css",
+    "isEntry": true,
+    "assets": [
+      "assets/tajawal-arabic-500-normal-BZ8ojJNu.woff2",
+      "assets/tajawal-arabic-500-normal-CbVEaYEW.woff",
+      "assets/tajawal-latin-500-normal-CoYeBiSI.woff2",
+      "assets/tajawal-latin-500-normal-DU9v6xgj.woff",
+      "assets/tajawal-arabic-800-normal-TQp-UTiE.woff2",
+      "assets/tajawal-arabic-800-normal-Bp_4IW2m.woff",
+      "assets/tajawal-latin-800-normal-CmI34b-g.woff2",
+      "assets/tajawal-latin-800-normal-Dm5jVIIh.woff",
+      "assets/tajawal-arabic-900-normal-MgmkhdPX.woff2",
+      "assets/tajawal-arabic-900-normal-CHO_pm7-.woff",
+      "assets/tajawal-latin-900-normal-DURQZvFY.woff2",
+      "assets/tajawal-latin-900-normal-BsVXXeFR.woff"
+    ]
+  },
   "resources/js/app.js": {
     "file": "assets/app-B4TlIrLm.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/landing.js": {
+    "file": "assets/landing-YGXP-VeV.js",
+    "name": "landing",
+    "src": "resources/js/landing.js",
     "isEntry": true
   }
 }

@@ -10,10 +10,12 @@
         "dev": "vite"
     },
     "devDependencies": {
+        "@fontsource/tajawal": "5.3.1",
         "@tailwindcss/vite": "^4.0.0",
         "concurrently": "^9.0.1",
         "laravel-vite-plugin": "^3.1",
         "tailwindcss": "^4.0.0",
+        "three": "0.187.0",
         "vite": "^8.0.0"
     }
 }

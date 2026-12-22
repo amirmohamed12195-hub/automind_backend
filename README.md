@@ -72,6 +72,11 @@ failed runs created in the last seven days; unfinished runs are excluded and no
 finished runs displays a dash. User search and status filters query all accounts
 with 25 results per page. CSV export covers the visible table page.
 
+The landing page (`resources/views/landing.blade.php`) is a scroll-driven 3D scene
+built with Three.js in `resources/js/landing.js`, with text in `lang/{en,ar}/landing.php`
+and app screens in `public/images/landing`. It follows the browser language, and
+`?lang=en` or `?lang=ar` overrides it. Browsers without WebGL get a flat version.
+
 The landing and download pages serve official store badge artwork locally and
 render destinations from `config/public.php`; browser-local landing drafts cannot
 override these links. Run `npm run build` and include `public/build` when deploying
