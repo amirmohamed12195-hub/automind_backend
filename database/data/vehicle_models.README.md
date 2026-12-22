@@ -30,7 +30,7 @@ model/year to either a model photo or its make logo. See
 `vehicle_model_sources/VEHICLE_MAKES_MODELS_DATA_LICENSE.md` for ODbL terms.
 
 `vehicle_model_additions.json` adds post-2000 nameplates the snapshot misses
-(339 models, including 16 makes common in Egypt and other markets such as GAC,
+(734 models, including 16 makes common in Egypt and other markets such as GAC,
 Exeed, Kaiyi, Soueast and Bestune). They were collected from Wikidata (CC0)
 and @meterapp/vehicle-db (CC BY 4.0, see
 `vehicle_model_sources/METERAPP_VEHICLE_DB_ATTRIBUTION.md`), then reviewed by

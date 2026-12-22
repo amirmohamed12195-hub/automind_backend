@@ -5,7 +5,8 @@
    "Wikidata (CC0) automobile models by manufacturer, with production years where Wikidata gives them",
    "@meterapp/vehicle-db 2.147.0 (CC BY 4.0) passenger and MPV nameplates seen in registration and fuel-economy data",
    "Manual review against the existing catalog to drop chassis codes, trims, concepts and duplicates",
-   "English Wikipedia infoboxes and Egyptian listings (YallaMotor, Hatla2ee, ContactCars) for production and market years of 23 nameplates common in Egypt, added 2026-12-21"
+   "English Wikipedia infoboxes and Egyptian listings (YallaMotor, Hatla2ee, ContactCars) for production and market years of 23 nameplates common in Egypt, added 2026-12-21",
+   "Wikidata, registration data and English Wikipedia infoboxes for a wider market comparison of nameplates, added 2026-12-22"
   ],
   "generated": "2026-12-18"
  },
@@ -83,6 +84,34 @@
     "name_ar": "Hyptec GT",
     "start_year": 2023,
     "end_year": null
+   },
+   {
+    "code": "y",
+    "name_en": "Y",
+    "name_ar": "Y",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "lx",
+    "name_en": "LX",
+    "name_ar": "LX",
+    "start_year": 2019,
+    "end_year": 2026
+   },
+   {
+    "code": "hyptec-ssr",
+    "name_en": "Hyptec SSR",
+    "name_ar": "هايبتك SSR",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "hyptec-hl",
+    "name_en": "Hyptec HL",
+    "name_ar": "هايبتك HL",
+    "start_year": 2025,
+    "end_year": null
    }
   ],
   "baic": [
@@ -134,6 +163,13 @@
     "name_ar": "U5",
     "start_year": 2018,
     "end_year": null
+   },
+   {
+    "code": "weiwang-m20",
+    "name_en": "Weiwang M20",
+    "name_ar": "ويوانج M20",
+    "start_year": 2013,
+    "end_year": 2018
    }
   ],
   "baojun": [
@@ -184,6 +220,55 @@
     "name_en": "Yep",
     "name_ar": "Yep",
     "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "630",
+    "name_en": "630",
+    "name_ar": "630",
+    "start_year": 2011,
+    "end_year": 2023
+   },
+   {
+    "code": "rs-3",
+    "name_en": "RS-3",
+    "name_ar": "RS-3",
+    "start_year": 2019,
+    "end_year": 2023
+   },
+   {
+    "code": "rc-5",
+    "name_en": "RC-5",
+    "name_ar": "RC-5",
+    "start_year": 2020,
+    "end_year": 2022
+   },
+   {
+    "code": "rc-6",
+    "name_en": "RC-6",
+    "name_ar": "RC-6",
+    "start_year": 2019,
+    "end_year": 2021
+   },
+   {
+    "code": "yunduo",
+    "name_en": "Yunduo",
+    "name_ar": "يوندو",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "yunhai",
+    "name_en": "Yunhai",
+    "name_ar": "يونهاي",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "xiangjing",
+    "name_en": "Xiangjing",
+    "name_ar": "شيانجينج",
+    "start_year": 2024,
     "end_year": null
    }
   ],
@@ -257,6 +342,13 @@
     "name_ar": "T90",
     "start_year": 2023,
     "end_year": null
+   },
+   {
+    "code": "yueyi-03",
+    "name_en": "Yueyi 03",
+    "name_ar": "يوييي 03",
+    "start_year": 2024,
+    "end_year": null
    }
   ],
   "byd": [
@@ -299,6 +391,167 @@
     "code": "shark",
     "name_en": "Shark",
     "name_ar": "Shark",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "f0",
+    "name_en": "F0",
+    "name_ar": "F0",
+    "start_year": 2008,
+    "end_year": 2015
+   },
+   {
+    "code": "f6",
+    "name_en": "F6",
+    "name_ar": "F6",
+    "start_year": 2008,
+    "end_year": 2012
+   },
+   {
+    "code": "g3",
+    "name_en": "G3",
+    "name_ar": "G3",
+    "start_year": 2009,
+    "end_year": 2014
+   },
+   {
+    "code": "g5",
+    "name_en": "G5",
+    "name_ar": "G5",
+    "start_year": 2014,
+    "end_year": 2017
+   },
+   {
+    "code": "g6",
+    "name_en": "G6",
+    "name_ar": "G6",
+    "start_year": 2011,
+    "end_year": 2018
+   },
+   {
+    "code": "s6",
+    "name_en": "S6",
+    "name_ar": "S6",
+    "start_year": 2011,
+    "end_year": 2016
+   },
+   {
+    "code": "s7",
+    "name_en": "S7",
+    "name_ar": "S7",
+    "start_year": 2014,
+    "end_year": 2018
+   },
+   {
+    "code": "e2",
+    "name_en": "e2",
+    "name_ar": "e2",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "e3",
+    "name_en": "e3",
+    "name_ar": "e3",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "e5",
+    "name_en": "e5",
+    "name_ar": "e5",
+    "start_year": 2015,
+    "end_year": 2020
+   },
+   {
+    "code": "e7",
+    "name_en": "e7",
+    "name_ar": "e7",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "song-max",
+    "name_en": "Song Max",
+    "name_ar": "سونج ماكس",
+    "start_year": 2017,
+    "end_year": null
+   },
+   {
+    "code": "qin",
+    "name_en": "Qin",
+    "name_ar": "تشين",
+    "start_year": 2012,
+    "end_year": null
+   },
+   {
+    "code": "seal-06",
+    "name_en": "Seal 06",
+    "name_ar": "سيل 06",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "seal-06-gt",
+    "name_en": "Seal 06 GT",
+    "name_ar": "سيل 06 GT",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "sea-lion-05",
+    "name_en": "Sea Lion 05",
+    "name_ar": "سي ليون 05",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "sea-lion-06",
+    "name_en": "Sea Lion 06",
+    "name_ar": "سي ليون 06",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "sealion-8",
+    "name_en": "Sealion 8",
+    "name_ar": "سيليون 8",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "destroyer-05",
+    "name_en": "Destroyer 05",
+    "name_ar": "ديستروير 05",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "atto-1",
+    "name_en": "Atto 1",
+    "name_ar": "أتو 1",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "xia",
+    "name_en": "Xia",
+    "name_ar": "شيا",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "racco",
+    "name_en": "Racco",
+    "name_ar": "راكو",
+    "start_year": 2026,
+    "end_year": null
+   },
+   {
+    "code": "ti7",
+    "name_en": "Ti7",
+    "name_ar": "Ti7",
     "start_year": 2025,
     "end_year": null
    }
@@ -365,6 +618,48 @@
     "name_en": "X7 Plus",
     "name_ar": "X7 Plus",
     "start_year": 2020,
+    "end_year": null
+   },
+   {
+    "code": "cx20",
+    "name_en": "CX20",
+    "name_ar": "CX20",
+    "start_year": 2010,
+    "end_year": 2016
+   },
+   {
+    "code": "cx30",
+    "name_en": "CX30",
+    "name_ar": "CX30",
+    "start_year": 2008,
+    "end_year": 2012
+   },
+   {
+    "code": "eado-plus",
+    "name_en": "Eado Plus",
+    "name_ar": "إيدو بلس",
+    "start_year": 2020,
+    "end_year": null
+   },
+   {
+    "code": "nevo-a06",
+    "name_en": "Nevo A06",
+    "name_ar": "نيفو A06",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "nevo-a07",
+    "name_en": "Nevo A07",
+    "name_ar": "نيفو A07",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "nevo-e07",
+    "name_en": "Nevo E07",
+    "name_ar": "نيفو E07",
+    "start_year": 2024,
     "end_year": null
    }
   ],
@@ -445,6 +740,146 @@
     "name_ar": "إنفي",
     "start_year": 2013,
     "end_year": 2020
+   },
+   {
+    "code": "a1",
+    "name_en": "A1",
+    "name_ar": "A1",
+    "start_year": 2007,
+    "end_year": 2015
+   },
+   {
+    "code": "a3",
+    "name_en": "A3",
+    "name_ar": "A3",
+    "start_year": 2008,
+    "end_year": 2015
+   },
+   {
+    "code": "a5",
+    "name_en": "A5",
+    "name_ar": "A5",
+    "start_year": 2006,
+    "end_year": 2010
+   },
+   {
+    "code": "a11",
+    "name_en": "A11",
+    "name_ar": "A11",
+    "start_year": 1999,
+    "end_year": 2006
+   },
+   {
+    "code": "a13",
+    "name_en": "A13",
+    "name_ar": "A13",
+    "start_year": 2009,
+    "end_year": 2019
+   },
+   {
+    "code": "a15",
+    "name_en": "A15",
+    "name_ar": "A15",
+    "start_year": 2003,
+    "end_year": 2016
+   },
+   {
+    "code": "qq6",
+    "name_en": "QQ6",
+    "name_ar": "QQ6",
+    "start_year": 2006,
+    "end_year": 2010
+   },
+   {
+    "code": "qqme",
+    "name_en": "QQme",
+    "name_ar": "QQme",
+    "start_year": 2009,
+    "end_year": 2011
+   },
+   {
+    "code": "e3",
+    "name_en": "E3",
+    "name_ar": "E3",
+    "start_year": 2013,
+    "end_year": 2015
+   },
+   {
+    "code": "e5",
+    "name_en": "E5",
+    "name_ar": "E5",
+    "start_year": 2011,
+    "end_year": 2016
+   },
+   {
+    "code": "arrizo-gx",
+    "name_en": "Arrizo GX",
+    "name_ar": "أريزو GX",
+    "start_year": 2018,
+    "end_year": 2023
+   },
+   {
+    "code": "tiggo-3x",
+    "name_en": "Tiggo 3x",
+    "name_ar": "تيجو 3x",
+    "start_year": 2016,
+    "end_year": null
+   },
+   {
+    "code": "tiggo-5",
+    "name_en": "Tiggo 5",
+    "name_ar": "تيجو 5",
+    "start_year": 2013,
+    "end_year": 2021
+   },
+   {
+    "code": "tiggo-5x",
+    "name_en": "Tiggo 5x",
+    "name_ar": "تيجو 5x",
+    "start_year": 2017,
+    "end_year": null
+   },
+   {
+    "code": "tiggo-cross",
+    "name_en": "Tiggo Cross",
+    "name_ar": "تيجو كروس",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "tiggo-v",
+    "name_en": "Tiggo V",
+    "name_ar": "تيجو V",
+    "start_year": 2026,
+    "end_year": null
+   },
+   {
+    "code": "x1",
+    "name_en": "X1",
+    "name_ar": "X1",
+    "start_year": 2009,
+    "end_year": 2015
+   },
+   {
+    "code": "v5",
+    "name_en": "V5",
+    "name_ar": "V5",
+    "start_year": 2006,
+    "end_year": 2015
+   },
+   {
+    "code": "eq5",
+    "name_en": "eQ5",
+    "name_ar": "eQ5",
+    "start_year": 2020,
+    "end_year": 2023
+   },
+   {
+    "code": "fulwin-t11",
+    "name_en": "Fulwin T11",
+    "name_ar": "فولوين T11",
+    "start_year": 2025,
+    "end_year": null
    }
   ],
   "chevrolet": [
@@ -545,6 +980,34 @@
     "name_ar": "لانوس",
     "start_year": 2007,
     "end_year": 2020
+   },
+   {
+    "code": "onix-plus",
+    "name_en": "Onix Plus",
+    "name_ar": "أونيكس بلس",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "spark-euv",
+    "name_en": "Spark EUV",
+    "name_ar": "سبارك EUV",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "brightdrop",
+    "name_en": "Brightdrop",
+    "name_ar": "برايت دروب",
+    "start_year": 2022,
+    "end_year": 2025
+   },
+   {
+    "code": "viva",
+    "name_en": "Viva",
+    "name_ar": "فيفا",
+    "start_year": 2004,
+    "end_year": 2008
    }
   ],
   "citroen": [
@@ -553,6 +1016,41 @@
     "name_en": "Basalt",
     "name_ar": "Basalt",
     "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "c3-xr",
+    "name_en": "C3-XR",
+    "name_ar": "C3-XR",
+    "start_year": 2014,
+    "end_year": null
+   },
+   {
+    "code": "c-triomphe",
+    "name_en": "C-Triomphe",
+    "name_ar": "سي تريومف",
+    "start_year": 2006,
+    "end_year": 2016
+   },
+   {
+    "code": "c4-lounge",
+    "name_en": "C4 Lounge",
+    "name_ar": "C4 لاونج",
+    "start_year": 2013,
+    "end_year": 2021
+   },
+   {
+    "code": "dispatch",
+    "name_en": "Dispatch",
+    "name_ar": "ديسباتش",
+    "start_year": 1994,
+    "end_year": null
+   },
+   {
+    "code": "relay",
+    "name_en": "Relay",
+    "name_ar": "ريلاي",
+    "start_year": 1994,
     "end_year": null
    }
   ],
@@ -640,6 +1138,76 @@
     "name_ar": "Xenia",
     "start_year": 2003,
     "end_year": null
+   },
+   {
+    "code": "gran-max",
+    "name_en": "Gran Max",
+    "name_ar": "جران ماكس",
+    "start_year": 2007,
+    "end_year": null
+   },
+   {
+    "code": "hijet",
+    "name_en": "Hijet",
+    "name_ar": "هايجت",
+    "start_year": 1960,
+    "end_year": null
+   },
+   {
+    "code": "naked",
+    "name_en": "Naked",
+    "name_ar": "نيكد",
+    "start_year": 1999,
+    "end_year": 2003
+   },
+   {
+    "code": "max",
+    "name_en": "Max",
+    "name_ar": "ماكس",
+    "start_year": 2001,
+    "end_year": 2005
+   },
+   {
+    "code": "zebra",
+    "name_en": "Zebra",
+    "name_ar": "زيبرا",
+    "start_year": 1986,
+    "end_year": 2007
+   },
+   {
+    "code": "mebius",
+    "name_en": "Mebius",
+    "name_ar": "ميبيوس",
+    "start_year": 2013,
+    "end_year": 2021
+   },
+   {
+    "code": "mira-es",
+    "name_en": "Mira e:S",
+    "name_ar": "ميرا e:S",
+    "start_year": 2011,
+    "end_year": null
+   },
+   {
+    "code": "move-canbus",
+    "name_en": "Move Canbus",
+    "name_ar": "موف كانباس",
+    "start_year": 2016,
+    "end_year": null
+   },
+   {
+    "code": "move-conte",
+    "name_en": "Move Conte",
+    "name_ar": "موف كونتي",
+    "start_year": 2008,
+    "end_year": 2017
+   },
+   {
+    "code": "tanto-exe",
+    "name_en": "Tanto Exe",
+    "name_ar": "تانتو إكس",
+    "start_year": 2009,
+    "end_year": 2014
    }
   ],
   "denza": [
@@ -655,6 +1223,20 @@
     "name_en": "Z9 GT",
     "name_ar": "Z9 GT",
     "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "n8",
+    "name_en": "N8",
+    "name_ar": "N8",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "b5",
+    "name_en": "B5",
+    "name_ar": "B5",
+    "start_year": 2023,
     "end_year": null
    }
   ],
@@ -700,6 +1282,13 @@
     "name_ar": "Nammi 01",
     "start_year": 2024,
     "end_year": null
+   },
+   {
+    "code": "vigo",
+    "name_en": "Vigo",
+    "name_ar": "فيجو",
+    "start_year": 2025,
+    "end_year": null
    }
   ],
   "ds": [
@@ -723,6 +1312,20 @@
     "name_ar": "N°8",
     "start_year": 2025,
     "end_year": null
+   },
+   {
+    "code": "6",
+    "name_en": "6",
+    "name_ar": "6",
+    "start_year": 2014,
+    "end_year": 2020
+   },
+   {
+    "code": "4s",
+    "name_en": "4S",
+    "name_ar": "4S",
+    "start_year": 2015,
+    "end_year": 2019
    }
   ],
   "exeed": [
@@ -766,6 +1369,13 @@
     "name_en": "Yaoguang",
     "name_ar": "Yaoguang",
     "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "tx",
+    "name_en": "TX",
+    "name_ar": "TX",
+    "start_year": 2019,
     "end_year": null
    }
   ],
@@ -811,6 +1421,20 @@
     "name_ar": "Talento",
     "start_year": 2016,
     "end_year": 2021
+   },
+   {
+    "code": "toro",
+    "name_en": "Toro",
+    "name_ar": "تورو",
+    "start_year": 2016,
+    "end_year": null
+   },
+   {
+    "code": "titano",
+    "name_en": "Titano",
+    "name_ar": "تيتانو",
+    "start_year": 2024,
+    "end_year": null
    }
   ],
   "foton": [
@@ -841,6 +1465,13 @@
     "name_ar": "View",
     "start_year": 2014,
     "end_year": null
+   },
+   {
+    "code": "midi",
+    "name_en": "Midi",
+    "name_ar": "ميدي",
+    "start_year": 2008,
+    "end_year": 2014
    }
   ],
   "gac": [
@@ -1062,6 +1693,76 @@
     "name_ar": "باندينو",
     "start_year": 2010,
     "end_year": 2018
+   },
+   {
+    "code": "gx2",
+    "name_en": "GX2",
+    "name_ar": "GX2",
+    "start_year": 2011,
+    "end_year": 2016
+   },
+   {
+    "code": "sc7",
+    "name_en": "SC7",
+    "name_ar": "SC7",
+    "start_year": 2010,
+    "end_year": 2015
+   },
+   {
+    "code": "binrui",
+    "name_en": "Binrui",
+    "name_ar": "بينروي",
+    "start_year": 2018,
+    "end_year": 2026
+   },
+   {
+    "code": "cityray",
+    "name_en": "Cityray",
+    "name_ar": "سيتي راي",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "xingyue",
+    "name_en": "Xingyue",
+    "name_ar": "شينجيوي",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "xingyue-l",
+    "name_en": "Xingyue L",
+    "name_ar": "شينجيوي L",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "haoyue",
+    "name_en": "Haoyue",
+    "name_ar": "هاويوي",
+    "start_year": 2020,
+    "end_year": null
+   },
+   {
+    "code": "icon",
+    "name_en": "Icon",
+    "name_ar": "آيكون",
+    "start_year": 2020,
+    "end_year": null
+   },
+   {
+    "code": "galaxy-l7",
+    "name_en": "Galaxy L7",
+    "name_ar": "جالاكسي L7",
+    "start_year": 2023,
+    "end_year": 2026
+   },
+   {
+    "code": "galaxy-e8",
+    "name_en": "Galaxy E8",
+    "name_ar": "جالاكسي E8",
+    "start_year": 2024,
+    "end_year": null
    }
   ],
   "great-wall": [
@@ -1092,6 +1793,97 @@
     "name_ar": "Sailor",
     "start_year": 2003,
     "end_year": 2010
+   },
+   {
+    "code": "haval-h3",
+    "name_en": "Haval H3",
+    "name_ar": "هافال H3",
+    "start_year": 2005,
+    "end_year": 2012
+   },
+   {
+    "code": "haval-h5",
+    "name_en": "Haval H5",
+    "name_ar": "هافال H5",
+    "start_year": 2010,
+    "end_year": 2018
+   },
+   {
+    "code": "florid",
+    "name_en": "Florid",
+    "name_ar": "فلوريد",
+    "start_year": 2008,
+    "end_year": 2013
+   },
+   {
+    "code": "peri",
+    "name_en": "Peri",
+    "name_ar": "بيري",
+    "start_year": 2007,
+    "end_year": 2010
+   },
+   {
+    "code": "voleex-c10",
+    "name_en": "Voleex C10",
+    "name_ar": "فوليكس C10",
+    "start_year": 2010,
+    "end_year": 2014
+   },
+   {
+    "code": "voleex-c50",
+    "name_en": "Voleex C50",
+    "name_ar": "فوليكس C50",
+    "start_year": 2012,
+    "end_year": 2016
+   },
+   {
+    "code": "wingle-5",
+    "name_en": "Wingle 5",
+    "name_ar": "وينجل 5",
+    "start_year": 2010,
+    "end_year": null
+   },
+   {
+    "code": "wingle-6",
+    "name_en": "Wingle 6",
+    "name_ar": "وينجل 6",
+    "start_year": 2014,
+    "end_year": null
+   },
+   {
+    "code": "wingle-7",
+    "name_en": "Wingle 7",
+    "name_ar": "وينجل 7",
+    "start_year": 2018,
+    "end_year": null
+   },
+   {
+    "code": "deer",
+    "name_en": "Deer",
+    "name_ar": "دير",
+    "start_year": 1996,
+    "end_year": 2013
+   },
+   {
+    "code": "safe",
+    "name_en": "Safe",
+    "name_ar": "سيف",
+    "start_year": 2002,
+    "end_year": 2009
+   },
+   {
+    "code": "sing",
+    "name_en": "Sing",
+    "name_ar": "سينج",
+    "start_year": 2005,
+    "end_year": 2008
+   },
+   {
+    "code": "shanhai-cannon",
+    "name_en": "Shanhai Cannon",
+    "name_ar": "شانهاي كانون",
+    "start_year": 2023,
+    "end_year": null
    }
   ],
   "haima": [
@@ -1115,6 +1907,34 @@
     "name_ar": "Freema",
     "start_year": 2007,
     "end_year": 2016
+   },
+   {
+    "code": "2",
+    "name_en": "2",
+    "name_ar": "2",
+    "start_year": 2009,
+    "end_year": 2015
+   },
+   {
+    "code": "3",
+    "name_en": "3",
+    "name_ar": "3",
+    "start_year": 2007,
+    "end_year": 2013
+   },
+   {
+    "code": "s5",
+    "name_en": "S5",
+    "name_ar": "S5",
+    "start_year": 2014,
+    "end_year": 2021
+   },
+   {
+    "code": "7x",
+    "name_en": "7X",
+    "name_ar": "7X",
+    "start_year": 2020,
+    "end_year": null
    }
   ],
   "honda": [
@@ -1194,6 +2014,97 @@
     "name_ar": "Vamos",
     "start_year": 1999,
     "end_year": 2018
+   },
+   {
+    "code": "breeze",
+    "name_en": "Breeze",
+    "name_ar": "بريز",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "ur-v",
+    "name_en": "UR-V",
+    "name_ar": "UR-V",
+    "start_year": 2017,
+    "end_year": null
+   },
+   {
+    "code": "xr-v",
+    "name_en": "XR-V",
+    "name_ar": "XR-V",
+    "start_year": 2014,
+    "end_year": null
+   },
+   {
+    "code": "spirior",
+    "name_en": "Spirior",
+    "name_ar": "سبيريور",
+    "start_year": 2009,
+    "end_year": 2018
+   },
+   {
+    "code": "orthia",
+    "name_en": "Orthia",
+    "name_ar": "أورثيا",
+    "start_year": 1996,
+    "end_year": 2002
+   },
+   {
+    "code": "partner",
+    "name_en": "Partner",
+    "name_ar": "بارتنر",
+    "start_year": 1996,
+    "end_year": 2010
+   },
+   {
+    "code": "s7",
+    "name_en": "S7",
+    "name_ar": "S7",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "p7",
+    "name_en": "P7",
+    "name_ar": "P7",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "domani",
+    "name_en": "Domani",
+    "name_ar": "دوماني",
+    "start_year": 1992,
+    "end_year": 2000
+   },
+   {
+    "code": "capa",
+    "name_en": "Capa",
+    "name_ar": "كابا",
+    "start_year": 1998,
+    "end_year": 2002
+   },
+   {
+    "code": "z",
+    "name_en": "Z",
+    "name_ar": "Z",
+    "start_year": 1998,
+    "end_year": 2002
+   },
+   {
+    "code": "mobilio-spike",
+    "name_en": "Mobilio Spike",
+    "name_ar": "موبيليو سبايك",
+    "start_year": 2002,
+    "end_year": 2008
+   },
+   {
+    "code": "super-one",
+    "name_en": "Super-One",
+    "name_ar": "سوبر وان",
+    "start_year": 2026,
+    "end_year": null
    }
   ],
   "hongqi": [
@@ -1202,6 +2113,76 @@
     "name_en": "Tiangong 08",
     "name_ar": "Tiangong 08",
     "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "h6",
+    "name_en": "H6",
+    "name_ar": "H6",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "h7",
+    "name_en": "H7",
+    "name_ar": "H7",
+    "start_year": 2013,
+    "end_year": 2022
+   },
+   {
+    "code": "e-hs3",
+    "name_en": "E-HS3",
+    "name_ar": "E-HS3",
+    "start_year": 2018,
+    "end_year": 2023
+   },
+   {
+    "code": "e-qm5",
+    "name_en": "E-QM5",
+    "name_ar": "E-QM5",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "eh7",
+    "name_en": "EH7",
+    "name_ar": "EH7",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "l5",
+    "name_en": "L5",
+    "name_ar": "L5",
+    "start_year": 2014,
+    "end_year": null
+   },
+   {
+    "code": "hq9",
+    "name_en": "HQ9",
+    "name_ar": "HQ9",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "hq3",
+    "name_en": "HQ3",
+    "name_ar": "HQ3",
+    "start_year": 2006,
+    "end_year": 2010
+   },
+   {
+    "code": "guoya",
+    "name_en": "Guoya",
+    "name_ar": "جويا",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "ls7",
+    "name_en": "LS7",
+    "name_ar": "LS7",
+    "start_year": 2022,
     "end_year": null
    }
   ],
@@ -1296,6 +2277,62 @@
     "name_ar": "Xcent",
     "start_year": 2014,
     "end_year": 2020
+   },
+   {
+    "code": "custo",
+    "name_en": "Custo",
+    "name_ar": "كوستو",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "mufasa",
+    "name_en": "Mufasa",
+    "name_ar": "موفاسا",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "celesta",
+    "name_en": "Celesta",
+    "name_ar": "سيليستا",
+    "start_year": 2017,
+    "end_year": 2023
+   },
+   {
+    "code": "aslan",
+    "name_en": "Aslan",
+    "name_ar": "أصلان",
+    "start_year": 2014,
+    "end_year": 2017
+   },
+   {
+    "code": "porter",
+    "name_en": "Porter",
+    "name_ar": "بورتر",
+    "start_year": 1977,
+    "end_year": null
+   },
+   {
+    "code": "libero",
+    "name_en": "Libero",
+    "name_ar": "ليبرو",
+    "start_year": 2000,
+    "end_year": 2007
+   },
+   {
+    "code": "marcia",
+    "name_en": "Marcia",
+    "name_ar": "مارشيا",
+    "start_year": 1995,
+    "end_year": 1998
+   },
+   {
+    "code": "elexio",
+    "name_en": "Elexio",
+    "name_ar": "إليكسيو",
+    "start_year": 2025,
+    "end_year": null
    }
   ],
   "jac": [
@@ -1318,6 +2355,69 @@
     "name_en": "Yiwei 3",
     "name_ar": "Yiwei 3",
     "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "j2",
+    "name_en": "J2",
+    "name_ar": "J2",
+    "start_year": 2010,
+    "end_year": 2019
+   },
+   {
+    "code": "j5",
+    "name_en": "J5",
+    "name_ar": "J5",
+    "start_year": 2011,
+    "end_year": 2017
+   },
+   {
+    "code": "j6",
+    "name_en": "J6",
+    "name_ar": "J6",
+    "start_year": 2011,
+    "end_year": 2018
+   },
+   {
+    "code": "refine-m3",
+    "name_en": "Refine M3",
+    "name_ar": "ريفاين M3",
+    "start_year": 2014,
+    "end_year": null
+   },
+   {
+    "code": "refine-m4",
+    "name_en": "Refine M4",
+    "name_ar": "ريفاين M4",
+    "start_year": 2016,
+    "end_year": null
+   },
+   {
+    "code": "refine-m5",
+    "name_en": "Refine M5",
+    "name_ar": "ريفاين M5",
+    "start_year": 2002,
+    "end_year": 2025
+   },
+   {
+    "code": "iev7s",
+    "name_en": "iEV7S",
+    "name_ar": "iEV7S",
+    "start_year": 2018,
+    "end_year": null
+   },
+   {
+    "code": "e30x",
+    "name_en": "E30X",
+    "name_ar": "E30X",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "e-js4",
+    "name_en": "E-JS4",
+    "name_ar": "E-JS4",
+    "start_year": 2020,
     "end_year": null
    }
   ],
@@ -1400,6 +2500,34 @@
     "name_ar": "Visto",
     "start_year": 1999,
     "end_year": 2003
+   },
+   {
+    "code": "kx3",
+    "name_en": "KX3",
+    "name_ar": "KX3",
+    "start_year": 2015,
+    "end_year": 2023
+   },
+   {
+    "code": "k2",
+    "name_en": "K2",
+    "name_ar": "K2",
+    "start_year": 2011,
+    "end_year": 2023
+   },
+   {
+    "code": "besta",
+    "name_en": "Besta",
+    "name_ar": "بيستا",
+    "start_year": 1986,
+    "end_year": 2005
+   },
+   {
+    "code": "enterprise",
+    "name_en": "Enterprise",
+    "name_ar": "إنتربرايز",
+    "start_year": 1998,
+    "end_year": 2002
    }
   ],
   "lada": [
@@ -1409,6 +2537,13 @@
     "name_ar": "X-Cross 5",
     "start_year": 2023,
     "end_year": null
+   },
+   {
+    "code": "nadezhda",
+    "name_en": "Nadezhda",
+    "name_ar": "ناديجدا",
+    "start_year": 1998,
+    "end_year": 2006
    }
   ],
   "li-auto": [
@@ -1418,6 +2553,55 @@
     "name_ar": "One",
     "start_year": 2019,
     "end_year": 2022
+   },
+   {
+    "code": "l6",
+    "name_en": "L6",
+    "name_ar": "L6",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "l7",
+    "name_en": "L7",
+    "name_ar": "L7",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "l8",
+    "name_en": "L8",
+    "name_ar": "L8",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "l9",
+    "name_en": "L9",
+    "name_ar": "L9",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "mega",
+    "name_en": "Mega",
+    "name_ar": "ميجا",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "i6",
+    "name_en": "i6",
+    "name_ar": "i6",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "i8",
+    "name_en": "i8",
+    "name_ar": "i8",
+    "start_year": 2025,
+    "end_year": null
    }
   ],
   "lifan": [
@@ -1441,6 +2625,48 @@
     "name_ar": "Myway",
     "start_year": 2016,
     "end_year": 2019
+   },
+   {
+    "code": "320",
+    "name_en": "320",
+    "name_ar": "320",
+    "start_year": 2008,
+    "end_year": 2018
+   },
+   {
+    "code": "x60",
+    "name_en": "X60",
+    "name_ar": "X60",
+    "start_year": 2011,
+    "end_year": 2018
+   },
+   {
+    "code": "x70",
+    "name_en": "X70",
+    "name_ar": "X70",
+    "start_year": 2018,
+    "end_year": 2020
+   },
+   {
+    "code": "x80",
+    "name_en": "X80",
+    "name_ar": "X80",
+    "start_year": 2017,
+    "end_year": 2020
+   },
+   {
+    "code": "solano",
+    "name_en": "Solano",
+    "name_ar": "سولانو",
+    "start_year": 2008,
+    "end_year": 2018
+   },
+   {
+    "code": "foison",
+    "name_en": "Foison",
+    "name_ar": "فويسون",
+    "start_year": 2011,
+    "end_year": 2021
    }
   ],
   "lynk-co": [
@@ -1497,6 +2723,27 @@
     "code": "z10",
     "name_en": "Z10",
     "name_ar": "Z10",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "07",
+    "name_en": "07",
+    "name_ar": "07",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "900",
+    "name_en": "900",
+    "name_ar": "900",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "10",
+    "name_en": "10",
+    "name_ar": "10",
     "start_year": 2024,
     "end_year": null
    }
@@ -1571,6 +2818,69 @@
     "name_ar": "XUV700",
     "start_year": 2021,
     "end_year": null
+   },
+   {
+    "code": "xuv500",
+    "name_en": "XUV500",
+    "name_ar": "XUV500",
+    "start_year": 2011,
+    "end_year": 2021
+   },
+   {
+    "code": "xylo",
+    "name_en": "Xylo",
+    "name_ar": "زايلو",
+    "start_year": 2009,
+    "end_year": 2019
+   },
+   {
+    "code": "quanto",
+    "name_en": "Quanto",
+    "name_ar": "كوانتو",
+    "start_year": 2012,
+    "end_year": 2016
+   },
+   {
+    "code": "bolero-neo",
+    "name_en": "Bolero Neo",
+    "name_ar": "بوليرو نيو",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "thar-roxx",
+    "name_en": "Thar Roxx",
+    "name_ar": "ثار روكس",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "roxor",
+    "name_en": "Roxor",
+    "name_ar": "روكسور",
+    "start_year": 2018,
+    "end_year": null
+   },
+   {
+    "code": "genio",
+    "name_en": "Genio",
+    "name_ar": "جينيو",
+    "start_year": 2011,
+    "end_year": 2016
+   },
+   {
+    "code": "armada",
+    "name_en": "Armada",
+    "name_ar": "أرمادا",
+    "start_year": 1993,
+    "end_year": 2001
+   },
+   {
+    "code": "xuv-7xo",
+    "name_en": "XUV 7XO",
+    "name_ar": "XUV 7XO",
+    "start_year": 2026,
+    "end_year": null
    }
   ],
   "mazda": [
@@ -1587,6 +2897,27 @@
     "name_ar": "EZ-6",
     "start_year": 2024,
     "end_year": null
+   },
+   {
+    "code": "scrum",
+    "name_en": "Scrum",
+    "name_ar": "سكرام",
+    "start_year": 1989,
+    "end_year": null
+   },
+   {
+    "code": "az-wagon",
+    "name_en": "AZ-Wagon",
+    "name_ar": "AZ واجن",
+    "start_year": 1994,
+    "end_year": 2012
+   },
+   {
+    "code": "spiano",
+    "name_en": "Spiano",
+    "name_ar": "سبيانو",
+    "start_year": 2002,
+    "end_year": 2008
    }
   ],
   "mg": [
@@ -1637,6 +2968,27 @@
     "name_en": "Whale",
     "name_ar": "ويل",
     "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "gloster",
+    "name_en": "Gloster",
+    "name_ar": "جلوستر",
+    "start_year": 2020,
+    "end_year": null
+   },
+   {
+    "code": "windsor-ev",
+    "name_en": "Windsor EV",
+    "name_ar": "ويندسور EV",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "qs",
+    "name_en": "QS",
+    "name_ar": "QS",
+    "start_year": 2025,
     "end_year": null
    }
   ],
@@ -1717,6 +3069,55 @@
     "name_ar": "Zinger",
     "start_year": 2005,
     "end_year": 2012
+   },
+   {
+    "code": "delica-d5",
+    "name_en": "Delica D:5",
+    "name_ar": "ديليكا D:5",
+    "start_year": 2007,
+    "end_year": null
+   },
+   {
+    "code": "ek-x",
+    "name_en": "eK X",
+    "name_ar": "eK X",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "ek-x-ev",
+    "name_en": "eK X EV",
+    "name_ar": "eK X EV",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "i",
+    "name_en": "i",
+    "name_ar": "i",
+    "start_year": 2006,
+    "end_year": 2013
+   },
+   {
+    "code": "dingo",
+    "name_en": "Dingo",
+    "name_ar": "دينجو",
+    "start_year": 1998,
+    "end_year": 2003
+   },
+   {
+    "code": "freeca",
+    "name_en": "Freeca",
+    "name_ar": "فريكا",
+    "start_year": 1997,
+    "end_year": 2015
+   },
+   {
+    "code": "maven",
+    "name_en": "Maven",
+    "name_ar": "مافن",
+    "start_year": 2005,
+    "end_year": 2009
    }
   ],
   "neta": [
@@ -1740,6 +3141,20 @@
     "name_ar": "X",
     "start_year": 2023,
     "end_year": null
+   },
+   {
+    "code": "v",
+    "name_en": "V",
+    "name_ar": "V",
+    "start_year": 2020,
+    "end_year": null
+   },
+   {
+    "code": "s",
+    "name_en": "S",
+    "name_ar": "S",
+    "start_year": 2022,
+    "end_year": 2024
    }
   ],
   "nissan": [
@@ -1854,6 +3269,83 @@
     "name_ar": "V-Drive",
     "start_year": 2020,
     "end_year": null
+   },
+   {
+    "code": "otti",
+    "name_en": "Otti",
+    "name_ar": "أوتي",
+    "start_year": 2005,
+    "end_year": 2013
+   },
+   {
+    "code": "pino",
+    "name_en": "Pino",
+    "name_ar": "بينو",
+    "start_year": 2007,
+    "end_year": 2010
+   },
+   {
+    "code": "kix",
+    "name_en": "Kix",
+    "name_ar": "كيكس",
+    "start_year": 2008,
+    "end_year": 2012
+   },
+   {
+    "code": "bassara",
+    "name_en": "Bassara",
+    "name_ar": "باسارا",
+    "start_year": 1999,
+    "end_year": 2003
+   },
+   {
+    "code": "expert",
+    "name_en": "Expert",
+    "name_ar": "إكسبرت",
+    "start_year": 1999,
+    "end_year": 2006
+   },
+   {
+    "code": "ad",
+    "name_en": "AD",
+    "name_ar": "AD",
+    "start_year": 1982,
+    "end_year": 2025
+   },
+   {
+    "code": "caravan",
+    "name_en": "Caravan",
+    "name_ar": "كارافان",
+    "start_year": 1973,
+    "end_year": null
+   },
+   {
+    "code": "nv300",
+    "name_en": "NV300",
+    "name_ar": "NV300",
+    "start_year": 2016,
+    "end_year": 2021
+   },
+   {
+    "code": "terrano-ii",
+    "name_en": "Terrano II",
+    "name_ar": "تيرانو 2",
+    "start_year": 1993,
+    "end_year": 2005
+   },
+   {
+    "code": "paladin",
+    "name_en": "Paladin",
+    "name_ar": "بالادين",
+    "start_year": 2003,
+    "end_year": 2015
+   },
+   {
+    "code": "gravite",
+    "name_en": "Gravite",
+    "name_ar": "جرافيت",
+    "start_year": 2026,
+    "end_year": null
    }
   ],
   "perodua": [
@@ -1898,6 +3390,20 @@
     "name_ar": "Viva",
     "start_year": 2007,
     "end_year": 2014
+   },
+   {
+    "code": "kancil",
+    "name_en": "Kancil",
+    "name_ar": "كانتشيل",
+    "start_year": 1994,
+    "end_year": 2009
+   },
+   {
+    "code": "kembara",
+    "name_en": "Kembara",
+    "name_ar": "كيمبارا",
+    "start_year": 1998,
+    "end_year": 2007
    }
   ],
   "peugeot": [
@@ -1907,6 +3413,13 @@
     "name_ar": "Pars",
     "start_year": 2001,
     "end_year": null
+   },
+   {
+    "code": "206-plus",
+    "name_en": "206+",
+    "name_ar": "206+",
+    "start_year": 2009,
+    "end_year": 2013
    }
   ],
   "renault": [
@@ -1915,6 +3428,27 @@
     "name_en": "Grand Koleos",
     "name_ar": "Grand Koleos",
     "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "master",
+    "name_en": "Master",
+    "name_ar": "ماستر",
+    "start_year": 1980,
+    "end_year": null
+   },
+   {
+    "code": "kaptur",
+    "name_en": "Kaptur",
+    "name_ar": "كابتشر (روسيا)",
+    "start_year": 2016,
+    "end_year": 2022
+   },
+   {
+    "code": "niagara",
+    "name_en": "Niagara",
+    "name_ar": "نياجرا",
+    "start_year": 2026,
     "end_year": null
    }
   ],
@@ -2018,6 +3552,48 @@
     "name_ar": "ماروتي",
     "start_year": 1983,
     "end_year": 2014
+   },
+   {
+    "code": "lapin",
+    "name_en": "Lapin",
+    "name_ar": "لابان",
+    "start_year": 2002,
+    "end_year": null
+   },
+   {
+    "code": "mr-wagon",
+    "name_en": "MR Wagon",
+    "name_ar": "MR واجن",
+    "start_year": 2001,
+    "end_year": 2016
+   },
+   {
+    "code": "twin",
+    "name_en": "Twin",
+    "name_ar": "توين",
+    "start_year": 2003,
+    "end_year": 2005
+   },
+   {
+    "code": "cultus",
+    "name_en": "Cultus",
+    "name_ar": "كولتس",
+    "start_year": 1983,
+    "end_year": 2016
+   },
+   {
+    "code": "mehran",
+    "name_en": "Mehran",
+    "name_ar": "مهران",
+    "start_year": 1988,
+    "end_year": 2019
+   },
+   {
+    "code": "victoris",
+    "name_en": "Victoris",
+    "name_ar": "فيكتوريس",
+    "start_year": 2025,
+    "end_year": null
    }
   ],
   "tank": [
@@ -2048,6 +3624,13 @@
     "name_ar": "700",
     "start_year": 2024,
     "end_year": null
+   },
+   {
+    "code": "800",
+    "name_en": "800",
+    "name_ar": "800",
+    "start_year": 2021,
+    "end_year": null
    }
   ],
   "tata": [
@@ -2071,6 +3654,55 @@
     "name_ar": "Tigor",
     "start_year": 2017,
     "end_year": null
+   },
+   {
+    "code": "vista",
+    "name_en": "Vista",
+    "name_ar": "فيستا",
+    "start_year": 2008,
+    "end_year": 2015
+   },
+   {
+    "code": "xenon",
+    "name_en": "Xenon",
+    "name_ar": "زينون",
+    "start_year": 2007,
+    "end_year": null
+   },
+   {
+    "code": "sumo-grande",
+    "name_en": "Sumo Grande",
+    "name_ar": "سومو جراندي",
+    "start_year": 2008,
+    "end_year": 2016
+   },
+   {
+    "code": "venture",
+    "name_en": "Venture",
+    "name_ar": "فنتشر",
+    "start_year": 2010,
+    "end_year": 2017
+   },
+   {
+    "code": "magic",
+    "name_en": "Magic",
+    "name_ar": "ماجيك",
+    "start_year": 2007,
+    "end_year": null
+   },
+   {
+    "code": "winger",
+    "name_en": "Winger",
+    "name_ar": "وينجر",
+    "start_year": 2007,
+    "end_year": null
+   },
+   {
+    "code": "estate",
+    "name_en": "Estate",
+    "name_ar": "إستيت",
+    "start_year": 1992,
+    "end_year": 2000
    }
   ],
   "toyota": [
@@ -2185,6 +3817,202 @@
     "name_ar": "Regius Ace",
     "start_year": 2004,
     "end_year": null
+   },
+   {
+    "code": "crown-sport",
+    "name_en": "Crown Sport",
+    "name_ar": "كراون سبورت",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "c-hr-plus",
+    "name_en": "C-HR+",
+    "name_ar": "C-HR+",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "land-cruiser-fj",
+    "name_en": "Land Cruiser FJ",
+    "name_ar": "لاند كروزر FJ",
+    "start_year": 2026,
+    "end_year": null
+   },
+   {
+    "code": "coaster",
+    "name_en": "Coaster",
+    "name_ar": "كوستر",
+    "start_year": 1969,
+    "end_year": null
+   },
+   {
+    "code": "urban-cruiser-hyryder",
+    "name_en": "Urban Cruiser Hyryder",
+    "name_ar": "أوربان كروزر هاي رايدر",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "urban-cruiser-taisor",
+    "name_en": "Urban Cruiser Taisor",
+    "name_ar": "أوربان كروزر تايسور",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "etios-cross",
+    "name_en": "Etios Cross",
+    "name_ar": "إيتيوس كروس",
+    "start_year": 2013,
+    "end_year": 2020
+   },
+   {
+    "code": "wigo",
+    "name_en": "Wigo",
+    "name_ar": "ويجو",
+    "start_year": 2013,
+    "end_year": null
+   },
+   {
+    "code": "proace-city",
+    "name_en": "Proace City",
+    "name_ar": "برو إيس سيتي",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "proace-verso",
+    "name_en": "Proace Verso",
+    "name_ar": "برو إيس فيرسو",
+    "start_year": 2016,
+    "end_year": null
+   },
+   {
+    "code": "proace-max",
+    "name_en": "Proace Max",
+    "name_ar": "برو إيس ماكس",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "gaia",
+    "name_en": "Gaia",
+    "name_ar": "جايا",
+    "start_year": 1998,
+    "end_year": 2004
+   },
+   {
+    "code": "mark-x-zio",
+    "name_en": "Mark X Zio",
+    "name_ar": "مارك X زيو",
+    "start_year": 2007,
+    "end_year": 2013
+   },
+   {
+    "code": "will-vi",
+    "name_en": "WiLL Vi",
+    "name_ar": "ويل Vi",
+    "start_year": 2000,
+    "end_year": 2001
+   },
+   {
+    "code": "sparky",
+    "name_en": "Sparky",
+    "name_ar": "سباركي",
+    "start_year": 2000,
+    "end_year": 2003
+   },
+   {
+    "code": "pixis-space",
+    "name_en": "Pixis Space",
+    "name_ar": "بيكسيس سبيس",
+    "start_year": 2011,
+    "end_year": 2017
+   },
+   {
+    "code": "pixis-joy",
+    "name_en": "Pixis Joy",
+    "name_ar": "بيكسيس جوي",
+    "start_year": 2016,
+    "end_year": 2023
+   },
+   {
+    "code": "pixis-mega",
+    "name_en": "Pixis Mega",
+    "name_ar": "بيكسيس ميجا",
+    "start_year": 2015,
+    "end_year": 2022
+   },
+   {
+    "code": "pixis-van",
+    "name_en": "Pixis Van",
+    "name_ar": "بيكسيس فان",
+    "start_year": 2011,
+    "end_year": null
+   },
+   {
+    "code": "wildlander",
+    "name_en": "Wildlander",
+    "name_ar": "وايلدلاندر",
+    "start_year": 2020,
+    "end_year": null
+   },
+   {
+    "code": "izoa",
+    "name_en": "Izoa",
+    "name_ar": "إيزوا",
+    "start_year": 2018,
+    "end_year": null
+   },
+   {
+    "code": "reiz",
+    "name_en": "Reiz",
+    "name_ar": "ريز",
+    "start_year": 2005,
+    "end_year": 2017
+   },
+   {
+    "code": "kijang",
+    "name_en": "Kijang",
+    "name_ar": "كيجانج",
+    "start_year": 1976,
+    "end_year": 2007
+   },
+   {
+    "code": "soluna",
+    "name_en": "Soluna",
+    "name_ar": "سولونا",
+    "start_year": 1997,
+    "end_year": 2003
+   },
+   {
+    "code": "qualis",
+    "name_en": "Qualis",
+    "name_ar": "كواليس",
+    "start_year": 2000,
+    "end_year": 2005
+   },
+   {
+    "code": "c-pluspod",
+    "name_en": "C+pod",
+    "name_ar": "C+pod",
+    "start_year": 2021,
+    "end_year": 2024
+   },
+   {
+    "code": "corolla-axio",
+    "name_en": "Corolla Axio",
+    "name_ar": "كورولا أكسيو",
+    "start_year": 2006,
+    "end_year": null
+   },
+   {
+    "code": "corolla-spacio",
+    "name_en": "Corolla Spacio",
+    "name_ar": "كورولا سباسيو",
+    "start_year": 1997,
+    "end_year": 2007
    }
   ],
   "vinfast": [
@@ -2228,6 +4056,34 @@
     "name_en": "VF 7",
     "name_ar": "VF 7",
     "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "president",
+    "name_en": "President",
+    "name_ar": "بريزيدنت",
+    "start_year": 2020,
+    "end_year": 2022
+   },
+   {
+    "code": "vf-e34",
+    "name_en": "VF e34",
+    "name_ar": "VF e34",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "limo-green",
+    "name_en": "Limo Green",
+    "name_ar": "ليمو جرين",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "ec-van",
+    "name_en": "EC Van",
+    "name_ar": "EC فان",
+    "start_year": 2025,
     "end_year": null
    }
   ],
@@ -2350,6 +4206,76 @@
     "name_ar": "Voyage",
     "start_year": 2008,
     "end_year": 2023
+   },
+   {
+    "code": "sagitar",
+    "name_en": "Sagitar",
+    "name_ar": "ساجيتار",
+    "start_year": 2006,
+    "end_year": null
+   },
+   {
+    "code": "parati",
+    "name_en": "Parati",
+    "name_ar": "باراتي",
+    "start_year": 1982,
+    "end_year": 2013
+   },
+   {
+    "code": "teramont-x",
+    "name_en": "Teramont X",
+    "name_ar": "تيرامونت X",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "tharu",
+    "name_en": "Tharu",
+    "name_ar": "ثارو",
+    "start_year": 2018,
+    "end_year": null
+   },
+   {
+    "code": "tavendor",
+    "name_en": "Tavendor",
+    "name_ar": "تافيندور",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "id-unyx",
+    "name_en": "ID. Unyx",
+    "name_ar": "ID. Unyx",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "id-cross",
+    "name_en": "ID. Cross",
+    "name_ar": "ID. كروس",
+    "start_year": 2026,
+    "end_year": null
+   },
+   {
+    "code": "logus",
+    "name_en": "Logus",
+    "name_ar": "لوجوس",
+    "start_year": 1993,
+    "end_year": 1997
+   },
+   {
+    "code": "suran",
+    "name_en": "Suran",
+    "name_ar": "سوران",
+    "start_year": 2006,
+    "end_year": 2019
+   },
+   {
+    "code": "gran-santana",
+    "name_en": "Gran Santana",
+    "name_ar": "جران سانتانا",
+    "start_year": 2015,
+    "end_year": 2022
    }
   ],
   "voyah": [
@@ -2365,6 +4291,27 @@
     "name_en": "Free",
     "name_ar": "Free",
     "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "passion",
+    "name_en": "Passion",
+    "name_ar": "باشن",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "courage",
+    "name_en": "Courage",
+    "name_ar": "كوريدج",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "taishan",
+    "name_en": "Taishan",
+    "name_ar": "تايشان",
+    "start_year": 2025,
     "end_year": null
    }
   ],
@@ -2417,6 +4364,20 @@
     "name_ar": "VV7",
     "start_year": 2017,
     "end_year": null
+   },
+   {
+    "code": "p8",
+    "name_en": "P8",
+    "name_ar": "P8",
+    "start_year": 2017,
+    "end_year": 2020
+   },
+   {
+    "code": "macchiato",
+    "name_en": "Macchiato",
+    "name_ar": "ماكياتو",
+    "start_year": 2021,
+    "end_year": 2023
    }
   ],
   "wuling": [
@@ -2510,6 +4471,76 @@
     "name_ar": "Zhengtu",
     "start_year": 2020,
     "end_year": null
+   },
+   {
+    "code": "hongguang-s",
+    "name_en": "Hongguang S",
+    "name_ar": "هونججوانج S",
+    "start_year": 2013,
+    "end_year": null
+   },
+   {
+    "code": "hongguang-s3",
+    "name_en": "Hongguang S3",
+    "name_ar": "هونججوانج S3",
+    "start_year": 2017,
+    "end_year": null
+   },
+   {
+    "code": "hongguang-plus",
+    "name_en": "Hongguang Plus",
+    "name_ar": "هونججوانج بلس",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "nano-ev",
+    "name_en": "Nano EV",
+    "name_ar": "نانو EV",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "starlight",
+    "name_en": "Starlight",
+    "name_ar": "ستارلايت",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "starlight-s",
+    "name_en": "Starlight S",
+    "name_ar": "ستارلايت S",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "xingchen",
+    "name_en": "Xingchen",
+    "name_ar": "شينجتشين",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "xingchi",
+    "name_en": "Xingchi",
+    "name_ar": "شينجتشي",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "jiachen",
+    "name_en": "Jiachen",
+    "name_ar": "جياتشين",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "cloud-ev",
+    "name_en": "Cloud EV",
+    "name_ar": "كلاود EV",
+    "start_year": 2024,
+    "end_year": null
    }
   ],
   "zeekr": [
@@ -2518,6 +4549,27 @@
     "name_en": "Mix",
     "name_ar": "Mix",
     "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "007",
+    "name_en": "007",
+    "name_ar": "007",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "9x",
+    "name_en": "9X",
+    "name_ar": "9X",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "8x",
+    "name_en": "8X",
+    "name_ar": "8X",
+    "start_year": 2026,
     "end_year": null
    }
   ],
@@ -2544,6 +4596,20 @@
     "name_ar": "G318",
     "start_year": 2024,
     "end_year": null
+   },
+   {
+    "code": "s09",
+    "name_en": "S09",
+    "name_ar": "S09",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "sl03",
+    "name_en": "SL03",
+    "name_ar": "SL03",
+    "start_year": 2022,
+    "end_year": null
    }
   ],
   "xiaomi": [
@@ -2553,6 +4619,764 @@
     "name_ar": "YU7",
     "start_year": 2025,
     "end_year": null
+   }
+  ],
+  "abarth": [
+   {
+    "code": "grande-punto",
+    "name_en": "Grande Punto",
+    "name_ar": "جراندي بونتو",
+    "start_year": 2007,
+    "end_year": 2010
+   }
+  ],
+  "aiways": [
+   {
+    "code": "u6",
+    "name_en": "U6",
+    "name_ar": "U6",
+    "start_year": 2021,
+    "end_year": 2023
+   }
+  ],
+  "audi": [
+   {
+    "code": "a6-e-tron",
+    "name_en": "A6 e-tron",
+    "name_ar": "A6 إي-ترون",
+    "start_year": 2024,
+    "end_year": null
+   }
+  ],
+  "brilliance": [
+   {
+    "code": "v6",
+    "name_en": "V6",
+    "name_ar": "V6",
+    "start_year": 2017,
+    "end_year": 2020
+   },
+   {
+    "code": "bs4",
+    "name_en": "BS4",
+    "name_ar": "BS4",
+    "start_year": 2006,
+    "end_year": 2014
+   },
+   {
+    "code": "bs6",
+    "name_en": "BS6",
+    "name_ar": "BS6",
+    "start_year": 2002,
+    "end_year": 2016
+   }
+  ],
+  "buick": [
+   {
+    "code": "excelle",
+    "name_en": "Excelle",
+    "name_ar": "إكسل",
+    "start_year": 2003,
+    "end_year": 2023
+   },
+   {
+    "code": "gl8",
+    "name_en": "GL8",
+    "name_ar": "GL8",
+    "start_year": 1999,
+    "end_year": null
+   },
+   {
+    "code": "gl6",
+    "name_en": "GL6",
+    "name_ar": "GL6",
+    "start_year": 2017,
+    "end_year": 2023
+   },
+   {
+    "code": "velite-6",
+    "name_en": "Velite 6",
+    "name_ar": "فيلايت 6",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "electra-e4",
+    "name_en": "Electra E4",
+    "name_ar": "إلكترا E4",
+    "start_year": 2023,
+    "end_year": 2025
+   },
+   {
+    "code": "electra-e5",
+    "name_en": "Electra E5",
+    "name_ar": "إلكترا E5",
+    "start_year": 2023,
+    "end_year": null
+   }
+  ],
+  "dfsk": [
+   {
+    "code": "fengon-5",
+    "name_en": "Fengon 5",
+    "name_ar": "فينجون 5",
+    "start_year": 2018,
+    "end_year": null
+   },
+   {
+    "code": "fengon-7",
+    "name_en": "Fengon 7",
+    "name_ar": "فينجون 7",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "c37",
+    "name_en": "C37",
+    "name_ar": "C37",
+    "start_year": 2009,
+    "end_year": null
+   }
+  ],
+  "dodge": [
+   {
+    "code": "attitude",
+    "name_en": "Attitude",
+    "name_ar": "أتيتيود",
+    "start_year": 2006,
+    "end_year": null
+   },
+   {
+    "code": "sprinter",
+    "name_en": "Sprinter",
+    "name_ar": "سبرينتر",
+    "start_year": 2003,
+    "end_year": 2009
+   }
+  ],
+  "faw": [
+   {
+    "code": "besturn-x40",
+    "name_en": "Besturn X40",
+    "name_ar": "بيستورن X40",
+    "start_year": 2016,
+    "end_year": 2022
+   },
+   {
+    "code": "besturn-x80",
+    "name_en": "Besturn X80",
+    "name_ar": "بيستورن X80",
+    "start_year": 2013,
+    "end_year": 2022
+   },
+   {
+    "code": "junpai-d60",
+    "name_en": "Junpai D60",
+    "name_ar": "جونباي D60",
+    "start_year": 2014,
+    "end_year": 2019
+   },
+   {
+    "code": "junpai-a70",
+    "name_en": "Junpai A70",
+    "name_ar": "جونباي A70",
+    "start_year": 2016,
+    "end_year": 2019
+   },
+   {
+    "code": "junpai-cx65",
+    "name_en": "Junpai CX65",
+    "name_ar": "جونباي CX65",
+    "start_year": 2018,
+    "end_year": 2019
+   },
+   {
+    "code": "senia-r9",
+    "name_en": "Senia R9",
+    "name_ar": "سينيا R9",
+    "start_year": 2018,
+    "end_year": 2020
+   }
+  ],
+  "ford": [
+   {
+    "code": "ikon",
+    "name_en": "Ikon",
+    "name_ar": "آيكون",
+    "start_year": 1999,
+    "end_year": 2015
+   },
+   {
+    "code": "equator",
+    "name_en": "Equator",
+    "name_ar": "إكويتور",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "e-series",
+    "name_en": "E-Series",
+    "name_ar": "E سيريس",
+    "start_year": 1960,
+    "end_year": null
+   },
+   {
+    "code": "tourneo-custom",
+    "name_en": "Tourneo Custom",
+    "name_ar": "تورنيو كاستم",
+    "start_year": 2012,
+    "end_year": null
+   },
+   {
+    "code": "i-max",
+    "name_en": "i-Max",
+    "name_ar": "آي ماكس",
+    "start_year": 2007,
+    "end_year": 2013
+   }
+  ],
+  "genesis": [
+   {
+    "code": "gv80-coupe",
+    "name_en": "GV80 Coupe",
+    "name_ar": "GV80 كوبيه",
+    "start_year": 2023,
+    "end_year": null
+   }
+  ],
+  "haval": [
+   {
+    "code": "h1",
+    "name_en": "H1",
+    "name_ar": "H1",
+    "start_year": 2012,
+    "end_year": 2021
+   },
+   {
+    "code": "h4",
+    "name_en": "H4",
+    "name_ar": "H4",
+    "start_year": 2017,
+    "end_year": 2020
+   },
+   {
+    "code": "h5",
+    "name_en": "H5",
+    "name_ar": "H5",
+    "start_year": 2010,
+    "end_year": null
+   },
+   {
+    "code": "h7",
+    "name_en": "H7",
+    "name_ar": "H7",
+    "start_year": 2015,
+    "end_year": 2021
+   },
+   {
+    "code": "h8",
+    "name_en": "H8",
+    "name_ar": "H8",
+    "start_year": 2013,
+    "end_year": 2018
+   },
+   {
+    "code": "f5",
+    "name_en": "F5",
+    "name_ar": "F5",
+    "start_year": 2018,
+    "end_year": 2020
+   },
+   {
+    "code": "m6",
+    "name_en": "M6",
+    "name_ar": "M6",
+    "start_year": 2017,
+    "end_year": null
+   },
+   {
+    "code": "h6-coupe",
+    "name_en": "H6 Coupe",
+    "name_ar": "H6 كوبيه",
+    "start_year": 2015,
+    "end_year": null
+   },
+   {
+    "code": "chitu",
+    "name_en": "Chitu",
+    "name_ar": "تشيتو",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "xiaolong",
+    "name_en": "Xiaolong",
+    "name_ar": "شياولونج",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "xiaolong-max",
+    "name_en": "Xiaolong Max",
+    "name_ar": "شياولونج ماكس",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "raptor",
+    "name_en": "Raptor",
+    "name_ar": "رابتور",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "shenshou",
+    "name_en": "Shenshou",
+    "name_ar": "شينشو",
+    "start_year": 2021,
+    "end_year": null
+   }
+  ],
+  "isuzu": [
+   {
+    "code": "panther",
+    "name_en": "Panther",
+    "name_ar": "بانثر",
+    "start_year": 1991,
+    "end_year": 2020
+   },
+   {
+    "code": "faster",
+    "name_en": "Faster",
+    "name_ar": "فاستر",
+    "start_year": 1972,
+    "end_year": 2002
+   },
+   {
+    "code": "fargo",
+    "name_en": "Fargo",
+    "name_ar": "فارجو",
+    "start_year": 1980,
+    "end_year": 2001
+   },
+   {
+    "code": "como",
+    "name_en": "Como",
+    "name_ar": "كومو",
+    "start_year": 2001,
+    "end_year": null
+   },
+   {
+    "code": "wizard",
+    "name_en": "Wizard",
+    "name_ar": "ويزارد",
+    "start_year": 1998,
+    "end_year": 2002
+   }
+  ],
+  "jeep": [
+   {
+    "code": "meridian",
+    "name_en": "Meridian",
+    "name_ar": "ميريديان",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "grand-commander",
+    "name_en": "Grand Commander",
+    "name_ar": "جراند كوماندر",
+    "start_year": 2018,
+    "end_year": 2022
+   },
+   {
+    "code": "grand-cherokee-l",
+    "name_en": "Grand Cherokee L",
+    "name_ar": "جراند شيروكي L",
+    "start_year": 2021,
+    "end_year": null
+   }
+  ],
+  "jetour": [
+   {
+    "code": "x95",
+    "name_en": "X95",
+    "name_ar": "X95",
+    "start_year": 2019,
+    "end_year": 2024
+   }
+  ],
+  "leapmotor": [
+   {
+    "code": "s01",
+    "name_en": "S01",
+    "name_ar": "S01",
+    "start_year": 2019,
+    "end_year": 2021
+   },
+   {
+    "code": "b01",
+    "name_en": "B01",
+    "name_ar": "B01",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "a10",
+    "name_en": "A10",
+    "name_ar": "A10",
+    "start_year": 2026,
+    "end_year": null
+   },
+   {
+    "code": "d19",
+    "name_en": "D19",
+    "name_ar": "D19",
+    "start_year": 2026,
+    "end_year": null
+   }
+  ],
+  "maruti": [
+   {
+    "code": "sx4",
+    "name_en": "SX4",
+    "name_ar": "SX4",
+    "start_year": 2007,
+    "end_year": 2014
+   }
+  ],
+  "maxus": [
+   {
+    "code": "g10",
+    "name_en": "G10",
+    "name_ar": "G10",
+    "start_year": 2014,
+    "end_year": null
+   },
+   {
+    "code": "g20",
+    "name_en": "G20",
+    "name_ar": "G20",
+    "start_year": 2019,
+    "end_year": 2025
+   },
+   {
+    "code": "g50",
+    "name_en": "G50",
+    "name_ar": "G50",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "g70",
+    "name_en": "G70",
+    "name_ar": "G70",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "g90",
+    "name_en": "G90",
+    "name_ar": "G90",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "d60",
+    "name_en": "D60",
+    "name_ar": "D60",
+    "start_year": 2019,
+    "end_year": 2024
+   },
+   {
+    "code": "d90",
+    "name_en": "D90",
+    "name_ar": "D90",
+    "start_year": 2017,
+    "end_year": null
+   },
+   {
+    "code": "t60",
+    "name_en": "T60",
+    "name_ar": "T60",
+    "start_year": 2016,
+    "end_year": null
+   },
+   {
+    "code": "t90",
+    "name_en": "T90",
+    "name_ar": "T90",
+    "start_year": 2021,
+    "end_year": null
+   },
+   {
+    "code": "v70",
+    "name_en": "V70",
+    "name_ar": "V70",
+    "start_year": 2023,
+    "end_year": null
+   },
+   {
+    "code": "v90",
+    "name_en": "V90",
+    "name_ar": "V90",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "ev30",
+    "name_en": "EV30",
+    "name_ar": "EV30",
+    "start_year": 2018,
+    "end_year": null
+   },
+   {
+    "code": "mifa-7",
+    "name_en": "Mifa 7",
+    "name_ar": "ميفا 7",
+    "start_year": 2023,
+    "end_year": null
+   }
+  ],
+  "mercedes-benz": [
+   {
+    "code": "glc-coupe",
+    "name_en": "GLC Coupe",
+    "name_ar": "GLC كوبيه",
+    "start_year": 2016,
+    "end_year": null
+   },
+   {
+    "code": "gle-coupe",
+    "name_en": "GLE Coupe",
+    "name_ar": "GLE كوبيه",
+    "start_year": 2015,
+    "end_year": null
+   },
+   {
+    "code": "amg-one",
+    "name_en": "AMG One",
+    "name_ar": "AMG وان",
+    "start_year": 2022,
+    "end_year": 2024
+   }
+  ],
+  "nio": [
+   {
+    "code": "el7",
+    "name_en": "EL7",
+    "name_ar": "EL7",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "et9",
+    "name_en": "ET9",
+    "name_ar": "ET9",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "es9",
+    "name_en": "ES9",
+    "name_ar": "ES9",
+    "start_year": 2026,
+    "end_year": null
+   },
+   {
+    "code": "et5-touring",
+    "name_en": "ET5 Touring",
+    "name_ar": "ET5 تورينج",
+    "start_year": 2023,
+    "end_year": null
+   }
+  ],
+  "ora": [
+   {
+    "code": "white-cat",
+    "name_en": "White Cat",
+    "name_ar": "وايت كات",
+    "start_year": 2020,
+    "end_year": 2022
+   },
+   {
+    "code": "ballet-cat",
+    "name_en": "Ballet Cat",
+    "name_ar": "باليه كات",
+    "start_year": 2022,
+    "end_year": null
+   },
+   {
+    "code": "iq",
+    "name_en": "iQ",
+    "name_ar": "iQ",
+    "start_year": 2018,
+    "end_year": 2020
+   }
+  ],
+  "porsche": [
+   {
+    "code": "cayenne-coupe",
+    "name_en": "Cayenne Coupe",
+    "name_ar": "كايين كوبيه",
+    "start_year": 2019,
+    "end_year": null
+   },
+   {
+    "code": "panamera-sport-turismo",
+    "name_en": "Panamera Sport Turismo",
+    "name_ar": "باناميرا سبورت توريزمو",
+    "start_year": 2017,
+    "end_year": 2023
+   }
+  ],
+  "proton": [
+   {
+    "code": "tiara",
+    "name_en": "Tiara",
+    "name_ar": "تيارا",
+    "start_year": 1996,
+    "end_year": 2000
+   }
+  ],
+  "ram": [
+   {
+    "code": "1200",
+    "name_en": "1200",
+    "name_ar": "1200",
+    "start_year": 2024,
+    "end_year": null
+   }
+  ],
+  "rolls-royce": [
+   {
+    "code": "boat-tail",
+    "name_en": "Boat Tail",
+    "name_ar": "بوت تيل",
+    "start_year": 2021,
+    "end_year": 2022
+   },
+   {
+    "code": "droptail",
+    "name_en": "Droptail",
+    "name_ar": "دروب تيل",
+    "start_year": 2023,
+    "end_year": 2024
+   }
+  ],
+  "ssangyong": [
+   {
+    "code": "istana",
+    "name_en": "Istana",
+    "name_ar": "إستانا",
+    "start_year": 1995,
+    "end_year": 2003
+   },
+   {
+    "code": "korando-sports",
+    "name_en": "Korando Sports",
+    "name_ar": "كوراندو سبورتس",
+    "start_year": 2012,
+    "end_year": 2018
+   }
+  ],
+  "subaru": [
+   {
+    "code": "pleo",
+    "name_en": "Pleo",
+    "name_ar": "بليو",
+    "start_year": 1998,
+    "end_year": 2018
+   },
+   {
+    "code": "lucra",
+    "name_en": "Lucra",
+    "name_ar": "لوكرا",
+    "start_year": 2010,
+    "end_year": 2015
+   },
+   {
+    "code": "dex",
+    "name_en": "Dex",
+    "name_ar": "ديكس",
+    "start_year": 2008,
+    "end_year": 2012
+   },
+   {
+    "code": "chiffon",
+    "name_en": "Chiffon",
+    "name_ar": "شيفون",
+    "start_year": 2016,
+    "end_year": null
+   },
+   {
+    "code": "traviq",
+    "name_en": "Traviq",
+    "name_ar": "ترافيك",
+    "start_year": 2001,
+    "end_year": 2005
+   }
+  ],
+  "swm": [
+   {
+    "code": "g01",
+    "name_en": "G01",
+    "name_ar": "G01",
+    "start_year": 2018,
+    "end_year": null
+   },
+   {
+    "code": "g05",
+    "name_en": "G05",
+    "name_ar": "G05",
+    "start_year": 2019,
+    "end_year": null
+   }
+  ],
+  "xpeng": [
+   {
+    "code": "g7",
+    "name_en": "G7",
+    "name_ar": "G7",
+    "start_year": 2025,
+    "end_year": null
+   },
+   {
+    "code": "p7-plus",
+    "name_en": "P7+",
+    "name_ar": "P7+",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "mona-m03",
+    "name_en": "Mona M03",
+    "name_ar": "مونا M03",
+    "start_year": 2024,
+    "end_year": null
+   },
+   {
+    "code": "gx",
+    "name_en": "GX",
+    "name_ar": "GX",
+    "start_year": 2026,
+    "end_year": null
+   }
+  ],
+  "zotye": [
+   {
+    "code": "sr7",
+    "name_en": "SR7",
+    "name_ar": "SR7",
+    "start_year": 2015,
+    "end_year": 2021
+   },
+   {
+    "code": "sr9",
+    "name_en": "SR9",
+    "name_ar": "SR9",
+    "start_year": 2016,
+    "end_year": 2019
    }
   ]
  }

@@ -36,8 +36,8 @@ class ReferenceDataSeederTest extends ApiTestCase
             MechanicSpecialty::query()->count(),
         ]);
         $this->assertSame(200, $firstCounts[0]);
-        $this->assertSame(6243, $firstCounts[1]);
-        $this->assertSame(10520, $firstCounts[2]);
+        $this->assertSame(6638, $firstCounts[1]);
+        $this->assertSame(10915, $firstCounts[2]);
         // Post-2000 additions bring their own makes, each with a text logo.
         $groove = VehicleModel::query()->where('code', 'groove')->whereHas('make', fn ($q) => $q->where('code', 'chevrolet'))->firstOrFail();
         $this->assertSame([2020, null], [$groove->start_year, $groove->end_year]);
