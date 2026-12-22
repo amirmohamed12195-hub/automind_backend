@@ -8,7 +8,9 @@ use App\Models\Vehicle;
 /**
  * Keeps vehicles.health_score in step with the evidence the app has: the
  * latest diagnostic report and overdue maintenance. A report stops counting
- * once a maintenance record is dated after it or after REPORT_RELEVANCE_DAYS.
+ * after REPORT_RELEVANCE_DAYS, or once a maintenance record is dated after it
+ * and none of the steps it asked for is still open: finishing one step of a
+ * "tow the car" report must not turn the score back to 100.
  */
 class VehicleHealthScore
 {
@@ -26,7 +28,8 @@ class VehicleHealthScore
             ->latest('generated_at')->first();
         if ($report !== null) {
             $serviced = $vehicle->maintenanceRecords()->whereDate('service_date', '>=', $report->generated_at->toDateString())->exists();
-            if (! $serviced) {
+            $stepsLeft = $vehicle->reminders()->where('source_report_id', $report->id)->whereIn('status', ['pending', 'snoozed'])->exists();
+            if (! $serviced || $stepsLeft) {
                 $score = min(self::SEVERITY_SCORE[$report->severity] ?? 80, self::DRIVING_CAP[$report->driving_recommendation] ?? 100);
             }
         }

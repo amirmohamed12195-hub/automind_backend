@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Vehicle;
+use App\Services\Vehicles\VehicleHealthScore;
 use App\Support\VehicleDisplayName;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -40,7 +41,8 @@ class VehicleResource extends JsonResource
             'catalogImageUrl' => $catalogImage['url'], 'catalogImageType' => $catalogImage['type'],
             'catalogGenerationCode' => $catalogImage['generation']?->code, 'catalogImageAttribution' => $catalogImage['attribution'],
             'catalogMakeId' => $this->catalog_make_id ? (string) $this->catalog_make_id : null, 'catalogModelId' => $this->catalog_model_id ? (string) $this->catalog_model_id : null,
-            'healthScore' => (int) $this->health_score,
+            // Calculated, not the stored column: that one goes stale as reports age and reminders fall due.
+            'healthScore' => app(VehicleHealthScore::class)->calculate($this->resource),
             'plateNumber' => $this->plate_number, 'nickname' => $this->nickname, 'isSelected' => $selected,
             'createdAt' => $this->created_at?->utc()->toIso8601ZuluString(), 'updatedAt' => $this->updated_at?->utc()->toIso8601ZuluString(),
         ];

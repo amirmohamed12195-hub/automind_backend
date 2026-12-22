@@ -9,6 +9,7 @@ use App\Services\Ai\AiCostCalculator;
 use App\Services\Ai\MarketListings;
 use App\Services\Ai\OpenAiHttpTransport;
 use App\Services\Ai\OpenAiResponseParser;
+use App\Services\Vehicles\VehicleHealthScore;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -53,7 +54,7 @@ class DriveInsightController
             $fields = ['title' => ['type' => 'string'], 'url' => ['type' => 'string'], 'price' => ['type' => 'integer'], 'year' => ['type' => 'integer'], 'km' => ['type' => ['integer', 'null']]];
             $properties = ['listings' => ['type' => 'array', 'maxItems' => 8, 'items' => ['type' => 'object', 'additionalProperties' => false, 'required' => array_keys($fields), 'properties' => $fields]]];
         } else {
-            $input['health'] = $vehicle->health_score;
+            $input['health'] = app(VehicleHealthScore::class)->calculate($vehicle);
             $input['lastReport'] = DB::table('diagnostic_reports as r')->join('diagnostic_report_translations as t', 't.diagnostic_report_id', '=', 'r.id')->where('r.vehicle_id', $vehicle->id)->where('r.user_id', $user)->where('t.locale', $d['locale'])->latest('r.generated_at')->first(['t.summary', 't.driving_advice', 'r.generated_at']);
             $input['services'] = $vehicle->maintenanceRecords()->latest('service_date')->limit(4)->get(['service_date', 'odometer_km', 'next_due_km']);
             $input['previous'] = $this->history($vehicle, 'chat')->orderByDesc('id')->limit(4)->pluck('payload')->map(fn ($v) => json_decode(Crypt::decryptString($v), true))->reverse()->values();
